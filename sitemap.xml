@@ -5,7 +5,7 @@
     <loc>https://www.ostinkosmo.ru/</loc>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://www.ostinkosmo.ru/kompleks-brovi-resnitsy.html</loc>
@@ -276,5 +276,11 @@
     <priority>0.7</priority>
     <changefreq>monthly</changefreq>
     <lastmod>2026-07-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ostinkosmo.ru/obuchenie/</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
