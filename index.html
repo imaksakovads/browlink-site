@@ -236,10 +236,10 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
     .service-btn.selected { border-color: #0a0a0a; background: #0a0a0a; color: #fff; }
     .time-btn { display: block; width: 100%; padding: 18px 24px; border: 1px solid #e8e8e8; background: #fff; text-align: center; cursor: pointer; transition: all 0.2s; font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 0.03em; color: #0a0a0a; min-height: 48px; }
     .time-btn:hover { border-color: #0a0a0a; background: #fafafa; }
-    .back-link { cursor: pointer; font-size: 12px; color: #9ca3af; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'Inter', sans-serif; }
+    .back-link { cursor: pointer; font-size: 13px; color: #6b7280; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'Inter', sans-serif; }
     .back-link:hover { color: #0a0a0a; }
     .cal-weekday-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-    .cal-weekday { text-align: center; font-size: 11px; color: #9ca3af; font-family: 'Inter', sans-serif; text-transform: uppercase; padding: 8px 0; letter-spacing: 0.05em; }
+    .cal-weekday { text-align: center; font-size: 11px; color: #6b7280; font-family: 'Inter', sans-serif; text-transform: uppercase; padding: 8px 0; letter-spacing: 0.05em; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
     .cal-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; font-family: 'Inter', sans-serif; border-radius: 50%; transition: all 0.15s; color: #0a0a0a; }
     .cal-day:hover { background: #f4f4f4; }
@@ -270,8 +270,8 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
     .price-card-name { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: #111111; }
     .price-card-price { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
     .price-card-price .val { font-family: 'Oswald', sans-serif; font-size: 24px; font-weight: 700; color: #111111; line-height: 1; }
-    .price-card-price .time { font-size: 11px; color: #888888; font-family: 'Oswald', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
-    .price-card-tag { font-size: 11px; color: #888888; font-family: 'Oswald', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+    .price-card-price .time { font-size: 12px; color: #6b7280; font-family: 'Oswald', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+    .price-card-tag { font-size: 12px; color: #6b7280; font-family: 'Oswald', sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
     .price-card-desc { font-size: 14px; color: #4A4A4A; font-family: 'Inter', sans-serif; line-height: 1.6; margin-bottom: 0; }
     .price-card-divider { height: 1px; background: #eaeaea; margin: 20px 0 0 0; flex-shrink: 0; }
     .price-card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; margin-top: 0; }
@@ -321,7 +321,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
     .quiz-card { background: #ffffff; border: 2px solid #1a1a1a; padding: 24px 20px; box-shadow: 8px 8px 0px #1a1a1a; box-sizing: border-box; width: 100%; }
     .quiz-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .quiz-header h3 { font-size: 13px; font-weight: 600; color: #1a1a1a; margin: 0; text-transform: uppercase; letter-spacing: 1.5px; }
-    #step-counter { font-size: 11px; color: #999999; font-weight: 400; letter-spacing: 0.5px; }
+    #step-counter { font-size: 12px; color: #6b7280; font-weight: 400; letter-spacing: 0.5px; }
     .progress-bar { background: #f5f5f5; height: 2px; margin-bottom: 35px; overflow: hidden; }
     #progress { background: #1a1a1a; height: 100%; width: 25%; transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
     .question-title { font-size: 18px; font-weight: 500; line-height: 1.4; margin-bottom: 25px; color: #1a1a1a; letter-spacing: -0.2px; }
@@ -399,6 +399,28 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
     .phone-input[aria-invalid="true"] { border-bottom-color: #ef4444; }
     #services, #reviews, #portfolio, #location, #faq, #gel-product, #beauty-quiz-container, #contact { scroll-margin-top: 84px; }
     @media (max-width: 900px) { footer#contact { padding-bottom: 104px !important; } }
+
+    /* ── P1 fixes: channel picker, callback fields, quiz result, contrast, tap targets ── */
+    .channel-picker { display: flex; gap: 8px; margin-bottom: 16px; }
+    .channel-chip { flex: 1; min-height: 44px; padding: 8px 10px; border: 1px solid #d1d5db; background: #fff; color: #374151; font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+    .channel-chip[aria-pressed="true"] { background: #0a0a0a; border-color: #0a0a0a; color: #fff; }
+    .channel-chip:hover { border-color: #0a0a0a; }
+    .text-input { display: block; width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #d1d5db; background: #fff; color: #0a0a0a; font-family: 'Inter', sans-serif; font-size: 16px; outline: none; }
+    .text-input:focus { border-color: #0a0a0a; }
+    .field-label { display: block; font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: #6b7280; margin-bottom: 6px; }
+    .back-link { display: inline-flex; align-items: center; min-height: 44px; color: #6b7280; font-size: 13px; }
+    footer .flex.flex-col.gap-2 a, footer .mt-8 a { display: inline-flex; align-items: center; min-height: 44px; }
+    .quiz-result { border: 1px solid #1a1a1a; padding: 20px; margin-bottom: 18px; background: #fff; }
+    .quiz-result__label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7280; margin: 0 0 8px; }
+    .quiz-result__name { font-family: 'Oswald', sans-serif; font-size: 20px; text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 6px; color: #1a1a1a; }
+    .quiz-result__meta { font-size: 13px; color: #1a1a1a; margin: 0 0 10px; font-weight: 500; }
+    .quiz-result__desc { font-size: 14px; color: #4b5563; line-height: 1.55; margin: 0 0 16px; }
+    @media (max-width: 480px) {
+        #booking-modal .modal-content { padding: 24px 16px; }
+        .cal-grid, .cal-weekday-row { gap: 0; }
+        .cal-day { aspect-ratio: auto; height: 44px; border-radius: 10px; }
+        .cal-nav { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    }
 </style>
 
     <div class="noise-overlay"></div>
@@ -413,7 +435,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
     <!-- Success overlay -->
     <div class="success-overlay" id="success-overlay">
         <div class="font-display text-5xl md:text-7xl uppercase text-black mb-6 leading-tight text-center px-4">Заявка отправлена!</div>
-        <p class="success-subtitle font-mono text-sm text-gray-500 uppercase tracking-widest text-center px-4 max-w-md">Я свяжусь с вами в ближайшее время.</p>
+        <p class="success-subtitle font-mono text-sm text-gray-500 uppercase tracking-widest text-center px-4 max-w-md" id="success-subtitle">Екатерина ответит в течение 15 минут.</p>
         <div class="mt-8 flex flex-col gap-4 items-center">
             <a class="success-link inline-block bg-black text-white border border-black px-8 py-4 font-display uppercase tracking-widest text-sm hover:bg-white hover:text-black transition duration-300" href="https://t.me/ostinkosmo" target="_blank" rel="noopener noreferrer nofollow">Перейти в Telegram</a>
             <button onclick="closeSuccess()" class="inline-block border border-black px-8 py-3 font-display uppercase tracking-widest text-xs hover:bg-black hover:text-white transition cursor-pointer">На главную</button>
@@ -545,14 +567,14 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                         <div class="flex items-center gap-2 mb-3">
                             <span class="text-sm text-black">★★★★★</span>
                             <span class="text-[10px] font-mono uppercase tracking-wider bg-gray-100 px-2 py-0.5">Яндекс</span>
-                            <span class="text-[10px] font-mono text-gray-400">21 декабря 2026</span>
+                            <span class="text-xs font-mono text-gray-500">21 декабря 2026</span>
                         </div>
                         <p class="font-light text-sm leading-relaxed mb-4">«Не первый год хожу к Екатерине. Перед самыми важными мероприятиями наводить красоту иду именно к ней, так как всегда уверена в качестве и результате! Коррекция бровей самая лучшая — Катя отлично чувствует форму и отлично попадает в цвет окрашивания 😍 Лами ресничек одно из лучших у нее — эффект очень нравится, носка долгая и комфортная ✨ Сами процедуры всегда максимально комфортные, главное не стесняться делиться своими ощущениями — Катя всегда подстроится под вас и обеспечит нужный комфорт 😊»</p>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 bg-gray-100 flex items-center justify-center font-display text-base">Е</div>
                         <span class="font-display uppercase text-xs tracking-wide">Екатерина Р.</span>
-                        <a href="https://yandex.ru/maps/org/ostin_kosmo/163799440928/reviews/?reviews%5B%5D=OwznvUcEG31djhCw8LMU6IpSGT_jFOTT" target="_blank" rel="noopener noreferrer nofollow" class="ml-auto text-[10px] font-mono text-gray-400 hover:text-black transition whitespace-nowrap">Отзыв на Яндексе ↗</a>
+                        <a href="https://yandex.ru/maps/org/ostin_kosmo/163799440928/reviews/?reviews%5B%5D=OwznvUcEG31djhCw8LMU6IpSGT_jFOTT" target="_blank" rel="noopener noreferrer nofollow" class="ml-auto text-xs font-mono text-gray-500 hover:text-black transition whitespace-nowrap inline-flex items-center min-h-[44px]">Отзыв на Яндексе ↗</a>
                     </div>
                 </article>
             </div>
@@ -563,14 +585,14 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                         <div class="flex items-center gap-2 mb-3">
                             <span class="text-sm text-black">★★★★★</span>
                             <span class="text-[10px] font-mono uppercase tracking-wider bg-gray-100 px-2 py-0.5">Яндекс</span>
-                            <span class="text-[10px] font-mono text-gray-400">7 ноября 2026</span>
+                            <span class="text-xs font-mono text-gray-500">7 ноября 2026</span>
                         </div>
                         <p class="font-light text-sm leading-relaxed mb-4">«Я просто в восторге от мастера и проделанной работы !!!! Очень долго искала, чтобы делали аккуратно и бережно, и в то же время быстро и качественно и наконец нашла ! Пришла на Лами ресниц, но в итоге еще и брови сделала и невероятно довольна!) в отпуске буду блистать !)»</p>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="w-9 h-9 bg-gray-100 flex items-center justify-center font-display text-base">Н</div>
                         <span class="font-display uppercase text-xs tracking-wide">Наталия A</span>
-                        <a href="https://yandex.ru/maps/org/ostin_kosmo/163799440928/reviews/?reviews%5B%5D=PaDUoX9xgl5hEYG6hd9NnSF19LkjFBm7" target="_blank" rel="noopener noreferrer nofollow" class="ml-auto text-[10px] font-mono text-gray-400 hover:text-black transition whitespace-nowrap">Отзыв на Яндексе ↗</a>
+                        <a href="https://yandex.ru/maps/org/ostin_kosmo/163799440928/reviews/?reviews%5B%5D=PaDUoX9xgl5hEYG6hd9NnSF19LkjFBm7" target="_blank" rel="noopener noreferrer nofollow" class="ml-auto text-xs font-mono text-gray-500 hover:text-black transition whitespace-nowrap inline-flex items-center min-h-[44px]">Отзыв на Яндексе ↗</a>
                     </div>
                 </article>
             </div>
@@ -674,7 +696,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
 
         <!-- Swipe indicators — visible on all devices -->
         <div class="carousel-hint"><span class="carousel-hint-dot active"></span><span class="carousel-hint-dot"></span><span class="carousel-hint-dot"></span><span class="carousel-hint-dot"></span><span class="carousel-hint-dot"></span><span class="carousel-hint-dot"></span><span class="carousel-hint-dot"></span><span class="carousel-hint-dot"></span></div>
-        <p class="text-center text-[10px] font-mono text-gray-400 mt-2">← Листайте, чтобы увидеть больше →</p>
+        <p class="text-center text-xs font-mono text-gray-500 mt-2">← Листайте, чтобы увидеть больше →</p>
 
         <div class="text-center mt-6 md:hidden">
             <a href="/reviews/" class="inline-block border border-black px-8 py-4 font-display uppercase tracking-widest text-sm hover:bg-black hover:text-white transition">
@@ -869,7 +891,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
             </div>
         </div>
         <div class="carousel-hint mobile-only"><span class="carousel-hint-dot active"></span><span class="carousel-hint-dot"></span><span class="carousel-hint-dot"></span><span class="carousel-hint-dot"></span><span class="carousel-hint-dot"></span><span class="carousel-hint-dot"></span></div>
-        <div class="text-center text-[10px] font-mono text-gray-400 pb-4 mobile-only">← Свайпайте вправо, чтобы увидеть больше →</div>
+        <div class="text-center text-xs font-mono text-gray-500 pb-4 mobile-only">← Свайпайте вправо, чтобы увидеть больше →</div>
 
         <!-- Desktop: grid (hidden on mobile via desktop-only) -->
         <div class="desktop-only grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
@@ -972,7 +994,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
 
                 <!-- Способ применения -->
                 <div class="border-t border-gray-300 pt-6">
-                    <p class="text-[11px] md:text-xs tracking-[0.3em] uppercase text-gray-400 mb-4 font-sans">Способ применения</p>
+                    <p class="text-xs md:text-sm tracking-[0.3em] uppercase text-gray-600 mb-4 font-sans">Способ применения</p>
                     <ol class="space-y-2 text-[15px] md:text-base text-gray-800">
                         <li class="flex gap-3"><span class="font-display font-semibold text-gray-400 shrink-0">01</span>Нанесите гель на чистые брови — до макияжа.</li>
                         <li class="flex gap-3"><span class="font-display font-semibold text-gray-400 shrink-0">02</span>Щёточкой придайте форму от внутреннего уголка к виску.</li>
@@ -996,12 +1018,12 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                         <span class="inline-block border border-black px-3 py-1 text-xs font-mono uppercase tracking-widest mb-4">Subscription 2026</span>
                         <h3 class="font-display text-2xl md:text-5xl uppercase mb-3 leading-tight">Годовой<br>Бьюти Клуб</h3>
                         <p class="font-light text-gray-700 text-sm md:text-base leading-relaxed mb-3">6 процедур ламинирования ресниц с окрашиванием и уходовым комплексом + окрашивание бровей с коррекцией.</p>
-                        <p class="font-mono text-[10px] text-gray-400 uppercase leading-tight italic">(количество посещений рассчитано на год с рекомендуемым интервалом)</p>
+                        <p class="font-mono text-[11px] text-gray-600 uppercase leading-tight italic">(количество посещений рассчитано на год с рекомендуемым интервалом)</p>
                     </div>
                     <div class="mt-6 md:mt-0 text-center md:text-right z-10">
                         <span class="block font-display text-3xl md:text-6xl mb-2 whitespace-nowrap">13 500₽</span>
-                        <span class="block font-mono text-xs text-gray-400 uppercase tracking-widest mb-3">≈ 1 125 ₽/мес</span>
-                        <button onclick="openModal('telegram')" class="inline-block bg-black text-white px-8 py-4 font-display uppercase tracking-widest text-sm hover:bg-gray-800 transition mt-4 cursor-pointer">Вступить в клуб</button>
+                        <span class="block font-mono text-xs text-gray-600 uppercase tracking-widest mb-3">≈ 1 125 ₽/мес · выгода 4 500 ₽</span>
+                        <button onclick="openModal('telegram', 'club')" class="inline-block bg-black text-white px-8 py-4 font-display uppercase tracking-widest text-sm hover:bg-gray-800 transition mt-4 cursor-pointer">Вступить в клуб</button>
                     </div>
                 </article>
             </div>
@@ -1035,7 +1057,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                     <p class="font-light text-gray-700 leading-relaxed mb-4">Принимаю в закрытом камерном пространстве. Никаких домашних студий и сложных пропусков. Только вы, приятная музыка и чай/кофе на ваш выбор.</p>
                     <div class="flex flex-col gap-2 mt-6">
                         <p class="font-mono text-sm text-gray-500">Тверская-Ямская улица, 25 ст2</p>
-                        <a href="https://yandex.ru/maps/-/CCU6uXh8wC" target="_blank" rel="noopener noreferrer nofollow" class="text-[10px] font-mono text-gray-400 border-b border-gray-300 w-fit hover:text-black transition">ОТКРЫТЬ В НАВИГАТОРЕ ↗</a>
+                        <a href="https://yandex.ru/maps/-/CCU6uXh8wC" target="_blank" rel="noopener noreferrer nofollow" class="text-xs font-mono text-gray-600 border-b border-gray-300 w-fit hover:text-black transition inline-flex items-center min-h-[44px]">ОТКРЫТЬ В НАВИГАТОРЕ ↗</a>
                         <a href="tel:+79637329466" class="font-display text-2xl hover:text-gray-500 transition mt-2">+7 963 732 94 66</a>
                         <a href="#contact" class="group inline-flex items-center gap-2 mt-6 px-6 py-3 border border-black hover:bg-black hover:text-white transition duration-300">
                             <span class="font-display text-sm uppercase tracking-widest">Подробный маршрут и все услуги на странице метро Белорусская</span>
@@ -1164,9 +1186,9 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                 </div>
             </div>
         </div>
-        <div class="max-w-[1600px] mx-auto mt-8 flex flex-col md:flex-row justify-between gap-4 text-xs font-mono text-gray-600 uppercase">
+        <div class="max-w-[1600px] mx-auto mt-8 flex flex-col md:flex-row justify-between gap-4 text-xs font-mono text-gray-400 uppercase">
             <span>© 2026 OSTIN KOSMO</span>
-            <a href="/privacy/" class="hover:text-white transition">Политика конфиденциальности</a>
+            <a href="/privacy/" class="hover:text-white transition inline-flex items-center min-h-[44px]">Политика конфиденциальности</a>
         </div>
     </footer>
 
@@ -1184,16 +1206,24 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                 <h3 class="font-display text-2xl uppercase mb-2">Выберите услугу</h3>
                 <p class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-6">Шаг 1 из 3</p>
                 <button onclick="selectService('lashes')" class="service-btn mb-2" id="svc-lashes">
-                    <span class="font-display text-lg">Ресницы</span>
-                    <span class="block font-mono text-xs text-gray-400 font-normal">Ламинирование ресниц</span>
+                    <span class="font-display text-lg">Ламинирование ресниц</span>
+                    <span class="block font-mono text-xs text-gray-500 font-normal">2 700 ₽ · 35 минут</span>
                 </button>
                 <button onclick="selectService('brows')" class="service-btn mb-2" id="svc-brows">
-                    <span class="font-display text-lg">Брови</span>
-                    <span class="block font-mono text-xs text-gray-400 font-normal">Ламинирование / оформление / коррекция</span>
+                    <span class="font-display text-lg">Ламинирование бровей</span>
+                    <span class="block font-mono text-xs text-gray-500 font-normal">2 200 ₽ · 45 минут</span>
+                </button>
+                <button onclick="selectService('oformlenie')" class="service-btn mb-2" id="svc-oformlenie">
+                    <span class="font-display text-lg">Оформление бровей</span>
+                    <span class="block font-mono text-xs text-gray-500 font-normal">1 800 ₽ · 35 минут</span>
+                </button>
+                <button onclick="selectService('korrekciya')" class="service-btn mb-2" id="svc-korrekciya">
+                    <span class="font-display text-lg">Коррекция бровей</span>
+                    <span class="block font-mono text-xs text-gray-500 font-normal">1 500 ₽ · 20 минут</span>
                 </button>
                 <button onclick="selectService('complex')" class="service-btn" id="svc-complex">
-                    <span class="font-display text-lg">Комплекс</span>
-                    <span class="block font-mono text-xs text-gray-400 font-normal">Брови + ресницы со скидкой</span>
+                    <span class="font-display text-lg">Комплекс: брови + ресницы</span>
+                    <span class="block font-mono text-xs text-gray-500 font-normal">3 900 ₽ · 1,5 часа · выгода 1 000 ₽</span>
                 </button>
                 <span class="callback-link" onclick="showCallbackForm()">Перезвоните мне</span>
             </div>
@@ -1202,20 +1232,20 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                 <span class="back-link" onclick="goToStep(1)">← Назад</span>
                 <h3 class="font-display text-2xl uppercase mb-2 mt-2">Когда вам удобно?</h3>
                 <p class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-1">Шаг 2 из 3</p>
-                <p class="font-mono text-[11px] text-gray-400 mb-5 italic" id="step-2-service-hint">Выбрано: —</p>
+                <p class="font-mono text-xs text-gray-500 mb-5 italic" id="step-2-service-hint">Выбрано: —</p>
                 <button onclick="selectNearest()" class="time-btn mb-3">
                     Хочу ближайшее окошко
-                    <span class="block font-mono text-xs text-gray-400 font-normal mt-1">Мастер подберёт время и пришлёт варианты</span>
+                    <span class="block font-mono text-xs text-gray-500 font-normal mt-1">Мастер подберёт время и пришлёт варианты</span>
                 </button>
                 <button onclick="showCalendar()" class="time-btn">
                     Выбрать дату
-                    <span class="block font-mono text-xs text-gray-400 font-normal mt-1">Откроется календарь для выбора</span>
+                    <span class="block font-mono text-xs text-gray-500 font-normal mt-1">Откроется календарь для выбора</span>
                 </button>
                 <div id="calendar-block" style="display:none;" class="mt-6 border-t border-gray-200 pt-6">
                     <div class="flex justify-between items-center mb-4">
-                        <button onclick="calPrev()" class="text-sm cursor-pointer hover:text-gray-500 transition px-3 py-2">←</button>
+                        <button onclick="calPrev()" class="cal-nav text-sm cursor-pointer hover:text-gray-500 transition px-3 py-2" aria-label="Предыдущий месяц">←</button>
                         <span id="cal-month" class="font-display text-lg uppercase"></span>
-                        <button onclick="calNext()" class="text-sm cursor-pointer hover:text-gray-500 transition px-3 py-2">→</button>
+                        <button onclick="calNext()" class="cal-nav text-sm cursor-pointer hover:text-gray-500 transition px-3 py-2" aria-label="Следующий месяц">→</button>
                     </div>
                     <div class="cal-weekday-row">
                         <div class="cal-weekday">Пн</div><div class="cal-weekday">Вт</div><div class="cal-weekday">Ср</div>
@@ -1223,7 +1253,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                     </div>
                     <div class="cal-grid" id="cal-grid"></div>
                     <button onclick="confirmDate()" id="cal-confirm" class="mt-4 w-full bg-black text-white py-3 font-display uppercase tracking-widest text-sm hover:bg-gray-800 transition cursor-pointer" disabled>Выберите дату</button>
-                    <p class="font-mono text-[11px] text-gray-400 mt-3 leading-relaxed">Дата — пожелание. Мастер подтвердит точное время в переписке.</p>
+                    <p class="font-mono text-xs text-gray-500 mt-3 leading-relaxed">Дата — пожелание. Мастер подтвердит точное время в переписке.</p>
                 </div>
                 <span class="callback-link" onclick="showCallbackForm()">Перезвоните мне</span>
             </div>
@@ -1231,11 +1261,29 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
             <div class="contact-form-step step-fade" id="contact-form-step">
                 <span class="back-link" onclick="closeContactForm()">← Назад к выбору</span>
                 <h3 class="font-display text-2xl uppercase mb-2 mt-2" id="contact-form-title">Куда отправить свободные окошки?</h3>
-                <p class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-1" id="contact-form-subtitle">Мастер пришлет ближайшие варианты в течение 10 минут</p>
-                <p class="font-mono text-[11px] text-gray-400 mb-6 italic" id="contact-form-service-hint">Услуга: —</p>
+                <p class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-1" id="contact-form-subtitle">Мастер пришлет ближайшие варианты — обычно в течение 15 минут (10:00–21:00)</p>
+                <p class="font-mono text-xs text-gray-500 mb-2 italic" id="contact-form-service-hint">Услуга: —</p>
+                <p class="font-mono text-xs text-gray-500 mb-6" id="contact-form-perks">−15% на первый визит · гарантия 14 дней · 5 минут от м. Белорусская</p>
+
+                <div class="channel-picker" role="group" aria-label="Куда ответить мастеру">
+                    <button type="button" class="channel-chip" data-channel="telegram" onclick="selectChannel('telegram')" aria-pressed="false">Telegram</button>
+                    <button type="button" class="channel-chip" data-channel="vk" onclick="selectChannel('vk')" aria-pressed="false">ВКонтакте</button>
+                </div>
+
                 <form id="contact-form" onsubmit="event.preventDefault(); submitContactForm();" novalidate>
+                    <div id="callback-fields" style="display:none;" class="mb-5">
+                        <label for="contact-form-name" class="field-label">Как к вам обращаться</label>
+                        <input type="text" id="contact-form-name" name="name" class="text-input mb-3" placeholder="Ваше имя" autocomplete="name" maxlength="60">
+                        <label for="contact-form-time" class="field-label">Когда удобно позвонить</label>
+                        <select id="contact-form-time" name="time" class="text-input">
+                            <option value="">Любое время 10:00–21:00</option>
+                            <option value="10:00–14:00">Утро, 10:00–14:00</option>
+                            <option value="14:00–18:00">День, 14:00–18:00</option>
+                            <option value="18:00–21:00">Вечер, 18:00–21:00</option>
+                        </select>
+                    </div>
                     <div class="mb-6">
-                        <label for="contact-form-phone" class="block font-mono text-xs text-gray-500 uppercase tracking-widest mb-3 text-center">Ваш номер телефона</label>
+                        <label for="contact-form-phone" class="block font-mono text-xs text-gray-500 uppercase tracking-widest mb-3">Ваш номер телефона</label>
                         <input type="tel" id="contact-form-phone" name="phone" class="phone-input" placeholder="+7 (___) ___-__-__" maxlength="18" autocomplete="tel" inputmode="tel" enterkeyhint="send" aria-describedby="contact-form-status">
                     </div>
                     <button type="submit" id="contact-form-submit" class="contact-submit-btn">Получить варианты</button>
@@ -1247,7 +1295,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                         <a href="tel:+79637329466" onclick="reachGoal('fallback_tel')" class="block w-full text-center border border-gray-300 py-3 font-display uppercase tracking-widest text-sm font-mono hover:border-black transition">+7 963 732 94 66</a>
                     </div>
                 </div>
-                <p class="font-mono text-[11px] text-gray-400 mt-4 text-center leading-relaxed">Нажимая кнопку, вы соглашаетесь с <a href="/privacy/" target="_blank" rel="noopener" class="underline hover:text-black">политикой конфиденциальности</a>. Без спама и рассылок — только по вашей записи.</p>
+                <p class="font-mono text-xs text-gray-500 mt-4 text-center leading-relaxed">Нажимая кнопку, вы соглашаетесь с <a href="/privacy/" target="_blank" rel="noopener" class="underline hover:text-black">политикой конфиденциальности</a>. Без спама и рассылок — только по вашей записи. <span class="callback-link-inline" onclick="showCallbackForm()" style="text-decoration:underline;cursor:pointer;">Перезвоните мне</span></p>
             </div>
         </div>
     </div>
@@ -1266,15 +1314,38 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
         if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
         if (open) reachGoal('menu_open');
     }
+    document.getElementById('mobile-menu').addEventListener('click', function(e) { if (e.target === this) toggleMobileMenu(true); });
+    document.addEventListener('keydown', function(e) {
+        const menu = document.getElementById('mobile-menu');
+        if (e.key === 'Escape' && menu && menu.classList.contains('open')) toggleMobileMenu(true);
+    });
 
     // ── Modal State ──
-    let modalState = { step: 1, service: '', date: '', mode: '', channel: '' };
-    const SERVICE_NAMES = { lashes: 'Ламинирование ресниц', brows: 'Брови', complex: 'Комплекс' };
+    let modalState = { step: 1, service: '', date: '', mode: '', channel: 'telegram' };
+    const SERVICE_NAMES = {
+        lashes: 'Ламинирование ресниц',
+        brows: 'Ламинирование бровей',
+        oformlenie: 'Оформление бровей',
+        korrekciya: 'Коррекция бровей',
+        complex: 'Комплекс: брови + ресницы',
+        club: 'Годовой Бьюти Клуб'
+    };
+    const SERVICE_META = {
+        lashes: '2 700 ₽ · 35 минут',
+        brows: '2 200 ₽ · 45 минут',
+        oformlenie: '1 800 ₽ · 35 минут',
+        korrekciya: '1 500 ₽ · 20 минут',
+        complex: '3 900 ₽ · 1,5 часа · выгода 1 000 ₽',
+        club: '13 500 ₽ на год · 6 процедур · выгода 4 500 ₽'
+    };
+    // ВАЖНО: все заявки уходят ТОЛЬКО на LEAD_PROXY_URL — это Yandex Cloud (API Gateway → функция → VK).
+    // Он доступен в РФ без VPN. Не переводить отправку на api.telegram.org / Telegram Bot API
+    // и не полагаться на VPN у пользователя: у клиентов без VPN заявка не дойдёт.
     const LEAD_PROXY_URL = 'https://d5decflrs03o4j87stpa.764nr5vy.apigw.yandexcloud.net/vk-lead';
     const CHANNEL_NAMES = { telegram: 'Telegram', vk: 'ВКонтакте' };
     const CHANNEL_LINKS = {
-        telegram: { href: 'https://t.me/KateOstin666', text: 'Написать в Telegram' },
-        vk: { href: 'https://vk.com/katespanjen', text: 'Перейти в ВКонтакте' }
+        telegram: { href: 'https://t.me/KateOstin666', text: 'Написать в Telegram', reply: 'Екатерина ответит в Telegram в течение 15 минут.' },
+        vk: { href: 'https://vk.com/katespanjen', text: 'Написать во ВКонтакте', reply: 'Екатерина ответит во ВКонтакте в течение 15 минут.' }
     };
     function escapeHtml(s) {
         return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1283,13 +1354,20 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
     function openModal(channel, presetService) {
         const menu = document.getElementById('mobile-menu');
         if (menu.classList.contains('open')) toggleMobileMenu(true);
-        modalState = { step: 1, service: presetService || '', date: '', mode: '', channel: channel || 'telegram' };
+        const ch = (channel === 'vk') ? 'vk' : 'telegram';
+        modalState = { step: 1, service: presetService || '', date: '', mode: '', channel: ch };
         document.getElementById('booking-modal').classList.add('open');
         document.body.style.overflow = 'hidden';
         document.getElementById('contact-form-status').style.display = 'none';
         showStepOnly(1);
+        if (presetService === 'club') {
+            document.getElementById('step-2-service-hint').textContent = 'Выбрано: ' + SERVICE_NAMES.club + ' · ' + SERVICE_META.club;
+            reachGoal('booking_step1_club');
+            goToStep(2);
+            return;
+        }
         if (presetService) selectService(presetService);
-        reachGoal('booking_step1_' + channel);
+        reachGoal('booking_step1_' + ch);
     }
 
     function closeModal() {
@@ -1316,7 +1394,8 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
         modalState.service = svc;
         document.querySelectorAll('.service-btn').forEach(b => b.classList.remove('selected'));
         document.getElementById('svc-' + svc).classList.add('selected');
-        document.getElementById('step-2-service-hint').textContent = 'Выбрано: ' + (SERVICE_NAMES[svc] || svc);
+        const meta = SERVICE_META[svc] ? ' · ' + SERVICE_META[svc] : '';
+        document.getElementById('step-2-service-hint').textContent = 'Выбрано: ' + (SERVICE_NAMES[svc] || svc) + meta;
         reachGoal('booking_step1_' + modalState.channel + '_svc_' + svc);
         goToStep(2);
     }
@@ -1384,6 +1463,8 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
     function calNext() { calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1); calSelected = null; renderCalendar(); }
     function confirmDate() {
         if (!calSelected) return;
+        const today = new Date(); today.setHours(0,0,0,0);
+        if (calSelected < today) { calSelected = null; renderCalendar(); return; }
         const y = calSelected.getFullYear(), m = String(calSelected.getMonth()+1).padStart(2,'0'), d = String(calSelected.getDate()).padStart(2,'0');
         modalState.date = y + '-' + m + '-' + d;
         modalState.mode = 'calendar';
@@ -1397,37 +1478,62 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
         return 'Получить варианты';
     }
 
+    function channelLabel() {
+        return CHANNEL_NAMES[modalState.channel] || 'Telegram';
+    }
+
+    function syncChannelUI() {
+        const key = modalState.channel === 'vk' ? 'vk' : 'telegram';
+        document.querySelectorAll('.channel-chip').forEach(el => {
+            el.setAttribute('aria-pressed', el.dataset.channel === key ? 'true' : 'false');
+        });
+    }
+
+    function selectChannel(key) {
+        if (!CHANNEL_NAMES[key]) return;
+        modalState.channel = key;
+        syncChannelUI();
+        reachGoal('booking_channel_' + key);
+    }
+
     function showContactForm(mode) {
         modalState.mode = mode || 'nearest';
         document.querySelectorAll('.modal-step').forEach(el => el.classList.remove('active'));
         document.getElementById('contact-form-step').classList.add('active');
         const svcName = SERVICE_NAMES[modalState.service] || '';
-        const chName = CHANNEL_NAMES[modalState.channel] || 'Telegram';
+        const svcMeta = SERVICE_META[modalState.service] || '';
         const title = document.getElementById('contact-form-title');
         const subtitle = document.getElementById('contact-form-subtitle');
         const hint = document.getElementById('contact-form-service-hint');
         const btn = document.getElementById('contact-form-submit');
+        const isCallback = modalState.mode === 'callback';
         if (modalState.mode === 'calendar') {
             title.textContent = 'Куда отправить подтверждение?';
-            subtitle.textContent = 'Отправим выбранную дату мастеру';
-            const dateStr = modalState.date ? ' • ' + modalState.date.split('-').reverse().join('.') : '';
-            hint.textContent = 'Услуга: ' + (svcName || '—') + ' • ' + chName + dateStr;
-        } else if (modalState.mode === 'callback') {
-            title.textContent = 'Куда позвонить?';
-            subtitle.textContent = 'Мастер перезвонит с 10:00 до 21:00, обычно в течение 15 минут';
-            hint.textContent = 'Обратный звонок' + (svcName ? ' · ' + svcName : '') + ' • ' + chName;
+            subtitle.textContent = 'Отправим выбранную дату мастеру — обычно ответ в течение 15 минут';
+            const dateStr = modalState.date ? ' · ' + modalState.date.split('-').reverse().join('.') : '';
+            hint.textContent = 'Услуга: ' + (svcName || '—') + (svcMeta ? ' · ' + svcMeta : '') + dateStr;
+        } else if (isCallback) {
+            title.textContent = 'Перезвоните мне';
+            subtitle.textContent = 'Екатерина перезвонит с 10:00 до 21:00 — обычно в течение 15 минут';
+            hint.textContent = 'Обратный звонок' + (svcName ? ' · ' + svcName : '');
         } else {
             title.textContent = 'Куда отправить свободные окошки?';
             subtitle.textContent = 'Мастер пришлет ближайшие варианты — обычно в течение 15 минут (10:00–21:00)';
-            hint.textContent = 'Услуга: ' + (svcName || '—') + ' • ' + chName;
+            hint.textContent = 'Услуга: ' + (svcName || '—') + (svcMeta ? ' · ' + svcMeta : '');
         }
+        document.getElementById('callback-fields').style.display = isCallback ? 'block' : 'none';
+        document.querySelector('.channel-picker').style.display = isCallback ? 'none' : 'flex';
+        document.getElementById('contact-form-name').value = '';
+        document.getElementById('contact-form-time').value = '';
         document.getElementById('contact-form-phone').value = '';
+        document.getElementById('contact-form-phone').removeAttribute('aria-invalid');
         const status = document.getElementById('contact-form-status');
         status.style.display = 'none'; status.textContent = '';
         document.getElementById('contact-form-fallback').style.display = 'none';
         btn.disabled = false;
         btn.textContent = contactSubmitLabel(modalState.mode);
-        setTimeout(() => document.getElementById('contact-form-phone').focus(), 300);
+        syncChannelUI();
+        setTimeout(() => document.getElementById(isCallback ? 'contact-form-name' : 'contact-form-phone').focus(), 300);
         reachGoal('booking_step3_' + modalState.channel + '_contact');
     }
     function closeContactForm() {
@@ -1471,20 +1577,30 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
             return;
         }
         input.removeAttribute('aria-invalid');
-        status.textContent = 'Отправляем…'; status.style.color = '#9ca3af'; status.style.display = 'block';
+        status.textContent = 'Отправляем…'; status.style.color = '#6b7280'; status.style.display = 'block';
         document.getElementById('contact-form-fallback').style.display = 'none';
         btn.disabled = true; btn.textContent = 'Отправляем...';
 
         const svcName = SERVICE_NAMES[modalState.service] || '';
         const mode = modalState.mode || 'nearest';
-        const channelKey = modalState.channel || 'telegram';
+        const channelKey = modalState.channel === 'vk' ? 'vk' : 'telegram';
+        const name = document.getElementById('contact-form-name').value.trim();
+        const time = document.getElementById('contact-form-time').value;
+        let serviceLabel;
+        if (mode === 'callback') {
+            serviceLabel = 'Обратный звонок' + (svcName ? ' · ' + svcName : '') + (time ? ' · удобно: ' + time : '');
+        } else {
+            serviceLabel = svcName || 'Не уточнена';
+        }
+        // Заявка всегда идёт через Yandex Cloud (LEAD_PROXY_URL → VK). Работает без VPN.
         const payload = {
             phone: fullPhone,
-            service: mode === 'callback' ? ('Обратный звонок' + (svcName ? ' · ' + svcName : '')) : (svcName || 'Не уточнена'),
+            service: serviceLabel,
             date: mode === 'callback' ? '' : (modalState.date || ''),
             channel: CHANNEL_NAMES[channelKey] || 'Telegram',
             mode: mode
         };
+        if (name) payload.name = name;
 
         try {
             const resp = await fetch(LEAD_PROXY_URL, {
@@ -1498,11 +1614,19 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
             status.textContent = 'Заявка отправлена!'; status.style.color = '#22c55e'; status.style.display = 'block'; btn.textContent = 'Отправлено';
             setTimeout(() => {
                 const linkTarget = CHANNEL_LINKS[channelKey] || CHANNEL_LINKS.telegram;
-                closeModal();
                 const overlay = document.getElementById('success-overlay');
                 const link = overlay.querySelector('.success-link');
-                link.href = linkTarget.href;
-                link.textContent = linkTarget.text;
+                const sub = document.getElementById('success-subtitle');
+                if (mode === 'callback') {
+                    link.href = 'tel:+79637329466';
+                    link.textContent = 'Позвонить сейчас';
+                    if (sub) sub.textContent = 'Екатерина перезвонит с 10:00 до 21:00 — обычно в течение 15 минут.';
+                } else {
+                    link.href = linkTarget.href;
+                    link.textContent = linkTarget.text;
+                    if (sub) sub.textContent = linkTarget.reply;
+                }
+                closeModal();
                 overlay.classList.add('open');
             }, 700);
         } catch(e) {
@@ -1598,26 +1722,63 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
             prevBtn.style.display = currentStep > 0 ? 'block' : 'none';
             quizSteps.innerHTML = '<div class="question-title">' + quizData[currentStep].question + '</div><div class="options-grid">' + quizData[currentStep].options.map(o => '<button class="option-btn" onclick="selectOption(\'' + o.replace(/'/g,"&apos;") + '\')">' + o + '</button>').join('') + '</div>';
         } else if (currentStep === quizData.length) { counter.style.display = 'none'; prevBtn.style.display = 'none'; progress.style.width = '90%'; renderLoader(); }
-        else { renderLeadForm(); }
+        else { renderQuizResult(); }
     }
     function selectOption(answer) { answers[currentStep] = answer; currentStep++; renderStep(); }
     function prevStep() { if (currentStep > 0) { currentStep--; renderStep(); } }
     function renderLoader() {
         document.getElementById('quiz-steps').innerHTML = '<div class="loader-wrapper"><div class="spinner"></div><div class="status-text" id="loader-text">Сопоставляем тип волосков...</div></div>';
         const statuses = ["Анализируем плотность...","Подбираем радиус изгиба...","Формируем рекомендации..."];
-        let i=0; const interval = setInterval(() => { if (i < statuses.length) { const el = document.getElementById('loader-text'); if (el) el.innerText = statuses[i]; i++; } else { clearInterval(interval); currentStep++; renderStep(); } }, 500);
+        let i=0; const interval = setInterval(() => { if (i < statuses.length) { const el = document.getElementById('loader-text'); if (el) el.innerText = statuses[i]; i++; } else { clearInterval(interval); currentStep++; renderStep(); } }, 350);
     }
-    function renderLeadForm() {
-        const progress = document.getElementById('progress'); progress.style.width = '100%';
+
+    function quizRecommendation() {
+        let lashes = 0, brows = 0;
+        const a = answers.map(x => String(x || ''));
+        if (a[0].includes('Сэкономить время')) lashes += 1;
+        if (a[0].includes('бровей')) brows += 2;
+        if (a[0].includes('ресницы')) lashes += 2;
+        if (a[0].includes('Восстановить')) { lashes += 1; brows += 1; }
+        if (a[1].includes('Светлые')) lashes += 1;
+        if (a[1].includes('Прямые')) lashes += 2;
+        if (a[1].includes('Густые')) brows += 2;
+        if (a[1].includes('Ослабленные')) { lashes += 1; brows += 1; }
+        if (a[2].includes('изгиб')) lashes += 2;
+        if (a[2].includes('Графичность')) brows += 2;
+        if (a[2].includes('натуральность')) { lashes += 1; brows += 1; }
+        if (lashes > brows) return 'lashes';
+        if (brows > lashes) return 'brows';
+        return 'complex';
+    }
+    const QUIZ_RESULTS = {
+        lashes: { name: 'Ламинирование ресниц', meta: '2 700 ₽ · 35 минут', desc: 'Состав приподнимет ресницы естественным изгибом и окрасит их — тушь не нужна 6–8 недель. Подходит, если волоски прямые, светлые или смотрят вниз.' },
+        brows: { name: 'Ламинирование бровей', meta: '2 200 ₽ · 45 минут', desc: 'Долговременная укладка непослушных волосков: брови держат форму и не требуют ежедневной укладки. Эффект — до 6–8 недель.' },
+        complex: { name: 'Комплекс: брови + ресницы', meta: '3 900 ₽ · 1,5 часа', desc: 'Ламинирование бровей и ресниц за один визит — выгоднее, чем две процедуры по отдельности. Точный набор мастер подтвердит после осмотра.' }
+    };
+    function renderQuizResult() {
+        const svc = quizRecommendation();
+        const rec = QUIZ_RESULTS[svc];
+        document.getElementById('progress').style.width = '100%';
         document.getElementById('quiz-steps').innerHTML =
-            '<div class="question-title">Анализ завершен.</div>' +
-            '<p style="font-size:14px;color:#666;line-height:1.6;margin-bottom:25px;text-align:center;">Укажите контакты, чтобы получить разбор.</p>' +
+            '<div class="question-title">Разбор готов</div>' +
+            '<div class="quiz-result">' +
+                '<p class="quiz-result__label">Предварительная рекомендация</p>' +
+                '<p class="quiz-result__name">' + rec.name + '</p>' +
+                '<p class="quiz-result__meta">' + rec.meta + '</p>' +
+                '<p class="quiz-result__desc">' + rec.desc + '</p>' +
+                '<button type="button" class="submit-btn" style="width:100%;" onclick="closeQuizAndBook(\'' + svc + '\')">Записаться</button>' +
+            '</div>' +
+            '<p class="quiz-result__desc" style="text-align:center;margin-bottom:14px;">Хотите разбор в мессенджере? Оставьте контакт — Екатерина напишет сама в течение 15 минут.</p>' +
             '<form class="form-group" id="quiz-form" onsubmit="event.preventDefault(); submitQuiz();" novalidate>' +
                 '<input type="text" id="quiz-name" name="name" placeholder="Ваше имя" autocomplete="name">' +
                 '<input type="text" id="quiz-contact" name="contact" placeholder="Telegram @ник или телефон" autocomplete="tel" enterkeyhint="send">' +
-                '<button type="submit" class="submit-btn" id="quiz-submit">Получить карту ухода</button>' +
+                '<button type="submit" class="submit-btn" id="quiz-submit">Отправить разбор мастеру</button>' +
             '</form>' +
             '<p id="quiz-error" style="display:none;color:#ef4444;font-size:13px;text-align:center;margin-top:12px;line-height:1.5;"></p>';
+    }
+    function closeQuizAndBook(svc) {
+        reachGoal('quiz_to_booking');
+        openModal('telegram', svc);
     }
     async function submitQuiz() {
         const nameEl = document.getElementById('quiz-name');
@@ -1633,20 +1794,23 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
             (name ? contactEl : nameEl).focus();
             return;
         }
+        const recSvc = quizRecommendation();
         let msg = '<b>⚡ Новый лид из квиза</b>\n\n<b>Имя:</b> ' + name + '\n<b>Контакт:</b> ' + contact + '\n\n';
         quizData.forEach((s, i) => { msg += '<i>' + (i+1) + '. ' + s.question + '</i>\n— ' + (answers[i] || 'Нет ответа') + '\n\n'; });
+        msg += '<b>Рекомендация по квизу:</b> ' + QUIZ_RESULTS[recSvc].name + ' (' + QUIZ_RESULTS[recSvc].meta + ')\n';
         btn.disabled = true; btn.textContent = 'Отправляем…';
         try {
             const resp = await fetch(LEAD_PROXY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: msg, channel: 'Квиз' }) });
+            if (!resp.ok) throw new Error('quiz_lead_http_' + resp.status);
             const data = await resp.json();
             console.log('[quiz] response:', JSON.stringify(data));
-            if (!resp.ok || !data.ok) throw new Error('quiz_lead_rejected');
+            if (!data.ok) throw new Error('quiz_lead_rejected');
             reachGoal('quiz_done');
-            document.getElementById('quiz-steps').innerHTML = '<div style="text-align:center;padding:20px 0;"><div class="question-title">Благодарим вас, ' + escapeHtml(name) + '.</div><p style="color:#666;font-size:14px;">Разбор будет отправлен в течение нескольких минут.</p></div>';
+            document.getElementById('quiz-steps').innerHTML = '<div style="text-align:center;padding:20px 0;"><div class="question-title">Спасибо, ' + escapeHtml(name) + '!</div><p style="color:#4b5563;font-size:14px;line-height:1.6;margin-bottom:20px;">Екатерина напишет вам в течение 15 минут и подтвердит рекомендацию.</p><button type="button" class="submit-btn" onclick="closeQuizAndBook(\'' + recSvc + '\')">Записаться сейчас</button></div>';
         } catch (e) {
             console.error('[quiz] error:', e);
             reachGoal('quiz_error');
-            btn.disabled = false; btn.textContent = 'Получить карту ухода';
+            btn.disabled = false; btn.textContent = 'Отправить разбор мастеру';
             errEl.innerHTML = 'Не удалось отправить. <a href="https://t.me/KateOstin666" target="_blank" rel="noopener noreferrer nofollow" style="text-decoration:underline">Напишите мастеру в Telegram</a> или позвоните <a href="tel:+79637329466" style="text-decoration:underline">+7 963 732 94 66</a>.';
             errEl.style.display = 'block';
         }
