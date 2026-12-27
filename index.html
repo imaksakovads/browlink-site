@@ -1596,9 +1596,9 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
     // ════════════════════════════════════════════════════════════════
     //  BOOKING FORM v2 (Open Design) — трёхшаговый мастер записи
     //  ВАЖНО: заявки уходят ТОЛЬКО на LEAD_PROXY_URL — Yandex Cloud
-    //  (API Gateway → функция → VK). Он доступен в РФ без VPN.
-    //  НЕ переводить отправку на api.telegram.org / Telegram Bot API:
-    //  у клиентов без VPN заявка не дойдёт.
+    //  (API Gateway → функция → VK + Telegram-бот студии). Он доступен
+    //  в РФ без VPN. НЕ вызывать api.telegram.org из браузера: без VPN
+    //  у клиентов заявка не дойдёт — Telegram отправляет только функция.
     // ════════════════════════════════════════════════════════════════
     const LEAD_PROXY_URL = 'https://d5decflrs03o4j87stpa.764nr5vy.apigw.yandexcloud.net/vk-lead';
     const OKF_ADDRESS = 'Тверская-Ямская улица, 25 ст2';

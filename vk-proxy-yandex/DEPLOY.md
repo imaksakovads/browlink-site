@@ -1,4 +1,4 @@
-# OSTIN KOSMO — VK-прокси заявок на Yandex Cloud (Functions + API Gateway)
+# OSTIN KOSMO — прокси заявок (VK + Telegram) на Yandex Cloud (Functions + API Gateway)
 #
 # Обоснование: Cloudflare *.workers.dev блокируется в РФ (нужен VPN),
 # а *.yandexcloud.net из РФ доступен без VPN. Поэтому прокси переносим
@@ -7,6 +7,7 @@
 # Архитектура:
 #   Браузер → https://<apigw-id>.apigw.yandexcloud.net/vk-lead
 #           → API Gateway (публичный) → Function → api.vk.com/messages.send
+#                                              → api.telegram.org/bot<token>/sendMessage
 #
 # Почему API Gateway, а не прямой HTTP-триггер функций: прямое обращение
 # к https://functions.yandexcloud.net/{id} требует IAM-токен (анонимный
@@ -40,7 +41,10 @@
 #     --entrypoint main.handler \
 #     --source-path ./vk-proxy-yandex \
 #     --memory 128m --execution-timeout 15s \
-#     --environment VK_TOKEN='<token>',VK_PEER='11249666'
+#     --environment VK_TOKEN='<vk-token>',VK_PEER='11249666',\
+#                   TELEGRAM_BOT_TOKEN='<bot_id:secret>',TELEGRAM_CHAT_ID='-5284221305'
+#   ВАЖНО: TELEGRAM_BOT_TOKEN — полный токен от @BotFather вида 8417480040:AA... (bot_id:secret).
+#   Если указать только секрет без bot_id — Telegram отвечает 404 Not Found.
 
 # ──────────────────────────────────────────────────────────────────────
 # Шаг 3. API Gateway (публичный endpoint)
@@ -76,7 +80,10 @@
 #     -H 'Content-Type: application/json' \
 #     -H 'Origin: https://www.ostinkosmo.ru' \
 #     -d '{"text":"[ТЕСТ] проверка прокси Yandex"}'
-#   # ожидание: {"ok": true, "vk_message_id": <n>}
+#   # ожидание: {"ok": true, "vk": {"ok": true, ...}, "telegram": {"ok": true, "tg_message_id": <n>}}
+#   # функция шлёт заявку в оба канала: ЛС сообщества VK (VK_PEER) и Telegram-группу
+#   # «brows-call» (TELEGRAM_CHAT_ID=-5284221305) через бота @OstinKosmo_call_bot.
+#   # Если один канал недоступен, второй всё равно получит заявку (ok=true).
 
 # Шаг 5. index.html — заменить VK_PROXY_URL и URL квиза на
 #   https://$GW_ID.apigw.yandexcloud.net/vk-lead
