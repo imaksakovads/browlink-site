@@ -422,6 +422,210 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
         .cal-day { aspect-ratio: auto; height: 44px; border-radius: 10px; }
         .cal-nav { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
     }
+
+/* ─── tokens (ostinkosmo.ru · brand-spec.md) ─────────────────────── */.okf {
+    --bg:       oklch(0.967 0 0);      /* #f4f4f4 */
+    --surface:  oklch(1 0 0);          /* #ffffff */
+    --bg-soft:  oklch(0.985 0 0);      /* #fafafa */
+    --fg:       oklch(0.145 0 0);      /* #0a0a0a */
+    --muted:    oklch(0.528 0 0);      /* #6b6b6b */
+    --border:   oklch(0.894 0 0);      /* #dcdcdc */
+    --line:     oklch(0.218 0 0);      /* #1a1a1a — жёсткие рамки и тени */
+    --accent:   oklch(0.145 0 0);      /* акцент сайта — чёрный */
+    --danger:   oklch(0.501 0.178 28.7);
+
+    --accent-soft: color-mix(in oklch, var(--fg) 6%, transparent);
+    --fg-soft:     color-mix(in oklch, var(--fg) 4%, transparent);
+
+    --font-display: 'Oswald', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+    --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-meta:    'Oswald', 'Arial Narrow', sans-serif;
+  }.okf [hidden] { display: none !important; }.okf .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }.okf:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }/* ─── page shell ─────────────────────────────────────────────────── *//* ─── device frame: квадрат, рамка 2px, жёсткая тень как у карточки квиза ── */.okf .app { display: flex; flex-direction: column; width: 100%; min-height: 0; background: var(--surface); }/* ─── header ─────────────────────────────────────────────────────── */.okf .app-head { padding: 10px 18px 12px; border-bottom: 1px solid var(--border); background: var(--surface); }.okf .app-head-row {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    gap: 8px; min-height: 52px;
+  }.okf .head-left { justify-self: start; }.okf .back-btn {
+    display: inline-flex; align-items: center; gap: 4px; min-height: 44px;
+    padding: 0 6px 0 0; background: transparent; border: 0;
+    font-family: var(--font-meta); font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg);
+  }.okf .back-btn svg { width: 18px; height: 18px; }.okf .back-btn:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }.okf .brand {
+    display: flex; gap: 0.35em; align-items: baseline;
+    font-family: var(--font-display); font-size: 18px; font-weight: 700;
+    letter-spacing: 0.015em; text-transform: uppercase; line-height: 1;
+    user-select: none;
+  }.okf .brand span:last-child { color: var(--muted); font-weight: 500; }.okf .head-step {
+    justify-self: end; font-family: var(--font-meta); font-size: 12px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap;
+  }.okf .progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; }.okf .progress i { height: 4px; background: var(--border); transition: background 0.2s ease; }.okf .progress i.on { background: var(--fg); }/* ─── body & steps ───────────────────────────────────────────────── */.okf .app-body { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 20px 26px; }.okf .app-body::-webkit-scrollbar { width: 0; }.okf .step { display: flex; flex-direction: column; gap: 16px; animation: okf-rise 0.18s ease; }@keyframes okf-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }@media (prefers-reduced-motion: reduce) {.okf .step { animation: none; }}.okf .eyebrow {
+    font-family: var(--font-meta); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }.okf .step h2 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: 30px; line-height: 1.04; letter-spacing: 0.01em;
+    text-transform: uppercase; margin-top: 6px;
+  }.okf .step .lead { color: var(--muted); font-size: 14.5px; line-height: 1.5; margin-top: 8px; max-width: 38ch; }.okf .draft-note {
+    font-family: var(--font-meta); font-size: 11px; font-weight: 400;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+    display: flex; align-items: center; gap: 8px;
+  }.okf .draft-note::before { content: ''; width: 7px; height: 7px; flex: 0 0 7px; background: var(--fg); }/* ─── option cards: белые, рамка 1px, выбранная — чёрная плашка ─── */.okf .opts { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; }.okf .opts legend { padding: 0; }.okf .opt {
+    position: relative; display: flex; align-items: center; gap: 12px;
+    min-height: 66px; padding: 12px 14px;
+    border: 1px solid var(--border); background: var(--surface); cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }.okf .opt:hover:not(:has(input:checked)) { border-color: var(--fg); background: var(--bg-soft); }.okf .opt input { position: absolute; opacity: 0; pointer-events: none; }.okf .opt .txt { flex: 1; min-width: 0; }.okf .opt .name {
+    display: block; font-family: var(--font-display); font-size: 16.5px; font-weight: 500;
+    letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.15;
+  }.okf .opt .meta {
+    display: block; font-family: var(--font-body); font-size: 13px; font-weight: 500;
+    color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums;
+  }.okf .opt .tick {
+    width: 22px; height: 22px; flex: 0 0 22px; border: 1px solid var(--line);
+    display: grid; place-items: center;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }.okf .opt .tick svg { width: 13px; height: 13px; opacity: 0; color: var(--surface); }.okf .opt:has(input:checked) { border-color: var(--fg); background: var(--fg); color: var(--surface); }.okf .opt:has(input:checked) .meta { color: color-mix(in oklch, var(--surface) 74%, transparent); }.okf .opt:has(input:checked) .tick { border-color: var(--surface); background: var(--fg); }.okf .opt:has(input:checked) .tick svg { opacity: 1; }.okf .opt:has(input:focus-visible) { outline: 2px solid var(--fg); outline-offset: 3px; }.okf .hint {
+    font-size: 13px; line-height: 1.45; color: var(--muted);
+    display: flex; gap: 10px; align-items: flex-start;
+  }.okf .hint::before { content: ''; flex: 0 0 8px; width: 8px; height: 8px; margin-top: 5px; background: var(--fg); }.okf .hint strong {
+    color: var(--fg); font-family: var(--font-meta); font-size: 12px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; margin-right: 4px;
+  }/* ─── step 2: ближайшее окно, дни, слоты ─────────────────────────── */.okf .nearest {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; min-height: 62px; padding: 12px 14px; text-align: left;
+    border: 2px solid var(--line); background: var(--surface);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }.okf .nearest:hover { background: var(--fg); border-color: var(--fg); color: var(--surface); }.okf .nearest:hover .meta { color: color-mix(in oklch, var(--surface) 76%, transparent); }.okf .nearest > span:first-child { min-width: 0; }.okf .nearest .name {
+    display: block; font-family: var(--font-display); font-size: 14.5px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }.okf .nearest .meta {
+    display: block; font-family: var(--font-body); font-size: 12.5px; font-weight: 500;
+    color: var(--muted); margin-top: 3px; line-height: 1.4; font-variant-numeric: tabular-nums;
+  }.okf .nearest .meta .seg { white-space: nowrap; }.okf .nearest .go {
+    flex: 0 0 auto; font-family: var(--font-meta); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px;
+  }.okf .field-label {
+    font-family: var(--font-meta); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted);
+  }.okf .days {
+    display: flex; gap: 8px; overflow-x: auto; padding: 2px 20px 6px; margin: 8px -20px 0;
+    scrollbar-width: none;
+  }.okf .days::-webkit-scrollbar { display: none; }.okf .day {
+    flex: 0 0 62px; height: 72px; border: 1px solid var(--border); border-radius: 0;
+    background: var(--surface); display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 3px;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }.okf .day .dow {
+    font-family: var(--font-meta); font-size: 10px; font-weight: 500;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted);
+  }.okf .day .dnum {
+    font-family: var(--font-display); font-size: 22px; font-weight: 500; line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }.okf .day:hover:not([aria-pressed="true"]) { border-color: var(--fg); background: var(--bg-soft); }.okf .day[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--surface); }.okf .day[aria-pressed="true"] .dow { color: color-mix(in oklch, var(--surface) 76%, transparent); }.okf .slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }.okf .slot {
+    min-height: 50px; border: 1px solid var(--border); border-radius: 0;
+    background: var(--surface); font-family: var(--font-display); font-size: 16px;
+    font-weight: 500; letter-spacing: 0.05em; font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }.okf .slot:hover:not(:disabled):not([aria-pressed="true"]) { border-color: var(--fg); background: var(--bg-soft); }.okf .slot[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--surface); }.okf .slot:last-child:nth-child(odd) { grid-column: 1 / -1; }.okf .slot:disabled {
+    color: var(--muted); background: var(--bg-soft); border-style: dashed; border-color: var(--border);
+    cursor: not-allowed; font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0;
+  }.okf .slot:disabled::after { content: ' · занято'; }.okf .slots-empty { font-size: 13.5px; color: var(--muted); grid-column: 1 / -1; padding: 6px 0; }/* ─── step 3: сводка, канал, поля, согласие ──────────────────────── */.okf .summary {
+    border: 2px solid var(--line); background: var(--bg-soft);
+    padding: 15px 16px; display: grid; gap: 0;
+  }.okf .summary .edit-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 12px; }.okf .summary .srv {
+    font-family: var(--font-display); font-size: 19px; font-weight: 500;
+    line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase;
+  }.okf .summary .srv-meta {
+    font-family: var(--font-body); font-size: 12.5px; font-weight: 500;
+    color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums;
+  }.okf .summary .srv-meta .seg { white-space: nowrap; }.okf .text-btn {
+    background: transparent; border: 0; padding: 2px 0; min-height: 44px; flex: 0 0 auto;
+    font-family: var(--font-meta); font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--fg);
+    text-decoration: underline; text-underline-offset: 4px;
+  }.okf .text-btn:hover { text-decoration-thickness: 2px; }.okf .summary .srow {
+    display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px;
+    padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--border);
+  }.okf .summary .srow .k { color: var(--muted); }.okf .summary .srow .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }.okf .summary .total { border-top: 2px solid var(--line); padding-top: 10px; align-items: baseline; }.okf .summary .total .k {
+    font-family: var(--font-meta); font-size: 12px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--fg);
+  }.okf .summary .total .v { font-family: var(--font-display); font-size: 22px; font-weight: 600; }.okf .summary .total .v s {
+    font-family: var(--font-body); font-size: 12.5px; font-weight: 400;
+    color: var(--muted); margin-right: 7px;
+  }.okf .badge {
+    display: inline-flex; align-items: center; padding: 2px 7px;
+    background: var(--fg); color: var(--surface);
+    font-family: var(--font-meta); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+  }.okf .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border: 0; padding: 0; }.okf .chan { position: relative; }.okf .chan input { position: absolute; opacity: 0; pointer-events: none; }.okf .chan span {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+    min-height: 74px; padding: 8px 6px; border: 1px solid var(--border);
+    font-family: var(--font-meta); font-size: 12px; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; text-align: center; cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }.okf .chan span svg { width: 20px; height: 20px; }.okf .chan span:hover { border-color: var(--fg); background: var(--bg-soft); }.okf .chan input:checked + span { border-color: var(--fg); background: var(--fg); color: var(--surface); }.okf .chan input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 3px; }.okf .field { display: flex; flex-direction: column; gap: 2px; }.okf .field label {
+    font-family: var(--font-meta); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted);
+  }.okf .input-wrap { position: relative; display: flex; }.okf .field input[type="text"], .okf .field input[type="tel"] {
+    width: 100%; height: 52px; padding: 2px 2px 0; border: 0; border-bottom: 2px solid var(--border);
+    border-radius: 0; background: transparent; font-family: var(--font-body);
+    font-size: 18px; font-weight: 500; color: var(--fg);
+    transition: border-color 0.15s ease;
+  }.okf .field input::placeholder { color: var(--muted); font-weight: 400; font-size: 17px; }.okf .field input:hover { border-bottom-color: var(--muted); }.okf .field input:focus { outline: none; border-bottom-color: var(--fg); }.okf .field.invalid input { border-bottom-color: var(--danger); }.okf .err { font-size: 12.5px; line-height: 1.4; color: var(--danger); padding-top: 4px; }.okf .err:empty { display: none; }.okf .field .note { font-size: 12px; line-height: 1.45; color: var(--muted); padding-top: 4px; }.okf .consent { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }.okf .consent input { position: absolute; opacity: 0; pointer-events: none; }.okf .consent .box {
+    width: 22px; height: 22px; margin-top: 1px; border: 1.5px solid var(--line);
+    display: grid; place-items: center; background: var(--surface);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }.okf .consent .box svg { width: 13px; height: 13px; opacity: 0; color: var(--surface); }.okf .consent input:checked + .box { background: var(--fg); border-color: var(--fg); }.okf .consent input:checked + .box svg { opacity: 1; }.okf .consent input:focus-visible + .box { outline: 2px solid var(--fg); outline-offset: 3px; }.okf .consent.invalid .box { border-color: var(--danger); }.okf .consent .ctext { font-size: 13px; line-height: 1.45; color: var(--muted); }.okf .consent .ctext a { color: var(--fg); text-decoration: underline; text-underline-offset: 2px; }.okf .consent .ctext a:hover { text-decoration-thickness: 2px; }/* ─── footer CTA ─────────────────────────────────────────────────── */.okf .app-foot {
+    padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border); background: var(--surface);
+    display: grid; gap: 9px;
+  }.okf .app-foot .fine {
+    font-family: var(--font-meta); font-size: 10.5px; font-weight: 400;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted);
+    text-align: center;
+  }.okf .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 56px; padding: 0 18px; border: 2px solid transparent; border-radius: 0;
+    font-family: var(--font-display); font-size: 17px; font-weight: 600;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  }.okf .btn:active { transform: translateY(1px); }.okf .btn-primary { background: var(--fg); color: var(--surface); border-color: var(--fg); }.okf .btn-primary:hover:not(:disabled) {
+    background: color-mix(in oklch, var(--fg) 78%, white);
+    border-color: color-mix(in oklch, var(--fg) 78%, white);
+  }.okf .btn-primary:disabled { background: var(--border); border-color: var(--border); color: var(--muted); cursor: not-allowed; transform: none; }.okf .btn-secondary { background: var(--surface); color: var(--fg); border-color: var(--line); }.okf .btn-secondary:hover { background: var(--fg); color: var(--surface); }/* ─── success ────────────────────────────────────────────────────── */.okf .done { text-align: center; align-items: center; justify-content: safe center; min-height: 100%; padding-top: 16px; }.okf .done .seal { width: 64px; height: 64px; background: var(--fg); display: grid; place-items: center; margin-inline: auto; }.okf .done .seal svg { width: 28px; height: 28px; color: var(--surface); }.okf .done .ticket {
+    width: 100%; text-align: left; border: 2px solid var(--line); background: var(--bg-soft);
+    padding: 16px; display: grid; gap: 10px; margin-top: 6px;
+  }.okf .done .ticket .srv {
+    font-family: var(--font-display); font-size: 20px; font-weight: 500;
+    line-height: 1.15; letter-spacing: 0.02em; text-transform: uppercase;
+  }.okf .done .ticket .line { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; }.okf .done .ticket .line .k { color: var(--muted); }.okf .done .ticket .line .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }.okf .done .ticket .sep { height: 2px; background: var(--line); }.okf .done .actions { display: grid; gap: 8px; width: 100%; }/* ─── responsive: на мобильном форма занимает весь экран, как на сайте ── */
+
+/* ── Booking form v2 (Open Design) — сброс и модальная рамка ── */
+.okf, .okf *, .okf *::before, .okf *::after { box-sizing: border-box; }
+.okf { display: flex; flex-direction: column; color: var(--fg); font-family: var(--font-body); font-size: 16px; font-weight: 400; line-height: 1.5; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.okf p { margin: 0; }
+.okf button, .okf input { font: inherit; color: inherit; }
+.okf button { cursor: pointer; }
+.okf h1, .okf h2, .okf h3 { margin: 0; }
+.okf .app { flex: 1; height: 100%; }
+.okf .head-right { justify-self: end; display: flex; align-items: center; gap: 2px; }
+.okf .okf-close { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; padding: 0; color: var(--muted); flex: 0 0 auto; }
+.okf .okf-close:hover { color: var(--fg); }
+.okf .okf-close svg { width: 20px; height: 20px; }
+.okf .app-foot .fine:empty { display: none; }
+.okf .err a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.okf #submitErr { text-align: center; }
+@media (prefers-reduced-motion: reduce) { .okf *, .okf *::before, .okf *::after { transition: none !important; } }
+#booking-modal .modal-content { padding: 0; max-height: none; overflow: hidden; width: min(430px, calc(100vw - 40px)); height: min(860px, calc(100dvh - 40px)); background: var(--surface); border: 2px solid #1a1a1a; box-shadow: 10px 10px 0 #1a1a1a; }
+@media (max-width: 640px) {
+    #booking-modal { padding: 0 !important; }
+    #booking-modal .modal-content { width: 100%; height: 100vh; height: 100dvh; border: 0; box-shadow: none; }
+}
+#booking-modal .app-head { padding-top: max(10px, env(safe-area-inset-top, 0px)); }
+#booking-modal .app-foot { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+
 </style>
 
     <div class="noise-overlay"></div>
@@ -431,16 +635,6 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
     <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden flex justify-center items-center opacity-0 transition-opacity duration-500 backdrop-blur-sm cursor-pointer">
         <button id="lightbox-close" class="absolute top-8 right-8 text-white font-display text-lg tracking-widest hover:text-gray-400 transition z-[110]">CLOSE [X]</button>
         <img id="lightbox-img" src="" class="max-h-[90vh] max-w-[90vw] object-contain shadow-2xl transform scale-95 transition-transform duration-500">
-    </div>
-
-    <!-- Success overlay -->
-    <div class="success-overlay" id="success-overlay">
-        <div class="font-display text-5xl md:text-7xl uppercase text-black mb-6 leading-tight text-center px-4">Заявка отправлена!</div>
-        <p class="success-subtitle font-mono text-sm text-gray-500 uppercase tracking-widest text-center px-4 max-w-md" id="success-subtitle">Екатерина ответит в течение 15 минут.</p>
-        <div class="mt-8 flex flex-col gap-4 items-center">
-            <a class="success-link inline-block bg-black text-white border border-black px-8 py-4 font-display uppercase tracking-widest text-sm hover:bg-white hover:text-black transition duration-300" href="https://t.me/ostinkosmo" target="_blank" rel="noopener noreferrer nofollow">Перейти в Telegram</a>
-            <button onclick="closeSuccess()" class="inline-block border border-black px-8 py-3 font-display uppercase tracking-widest text-xs hover:bg-black hover:text-white transition cursor-pointer">На главную</button>
-        </div>
     </div>
 
     <!-- Mobile menu -->
@@ -733,7 +927,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                     <div class="price-card-footer">
                         <div class="flex gap-3">
                             <a href="/services/laminirovanie-resnic.html" class="price-card-cta-white">Подробнее</a>
-                            <button onclick="openModal('telegram', 'lashes')" class="price-card-cta">Подобрать время</button>
+                            <button onclick="openModal('telegram', 'lash-lam')" class="price-card-cta">Подобрать время</button>
                         </div>
                     </div>
                 </div>
@@ -754,7 +948,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                     <div class="price-card-footer">
                         <div class="flex gap-3">
                             <a href="/services/laminirovanie-brovey.html" class="price-card-cta-white">Подробнее</a>
-                            <button onclick="openModal('telegram', 'brows')" class="price-card-cta">Подобрать время</button>
+                            <button onclick="openModal('telegram', 'brow-lam')" class="price-card-cta">Подобрать время</button>
                         </div>
                     </div>
                 </div>
@@ -775,7 +969,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                     <div class="price-card-footer">
                         <div class="flex gap-3">
                             <a href="/services/oformlenie-brovey.html" class="price-card-cta-white">Подробнее</a>
-                            <button onclick="openModal('telegram', 'brows')" class="price-card-cta">Подобрать время</button>
+                            <button onclick="openModal('telegram', 'brow-shape')" class="price-card-cta">Подобрать время</button>
                         </div>
                     </div>
                 </div>
@@ -796,7 +990,7 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
                     <div class="price-card-footer">
                         <div class="flex gap-3">
                             <a href="/services/korrekciya-brovey.html" class="price-card-cta-white">Подробнее</a>
-                            <button onclick="openModal('telegram', 'brows')" class="price-card-cta">Подобрать время</button>
+                            <button onclick="openModal('telegram', 'brow-correct')" class="price-card-cta">Подобрать время</button>
                         </div>
                     </div>
                 </div>
@@ -1198,105 +1392,183 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
         <button onclick="openModal('telegram')" class="float-cta-btn">Записаться онлайн</button>
     </div>
 
-    <!-- ===== BOOKING MODAL (exact original) ===== -->
-    <div id="booking-modal" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center px-4">
-        <div class="modal-content bg-white w-full max-w-md p-8 md:p-10 relative">
-            <button onclick="closeModal()" class="modal-close-btn" aria-label="Закрыть">[×]</button>
-
-            <div class="modal-step active step-fade" id="step-1">
-                <h3 class="font-display text-2xl uppercase mb-2">Выберите услугу</h3>
-                <p class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-6">Шаг 1 из 3</p>
-                <button onclick="selectService('lashes')" class="service-btn mb-2" id="svc-lashes">
-                    <span class="font-display text-lg">Ламинирование ресниц</span>
-                    <span class="block font-mono text-xs text-gray-500 font-normal">2 700 ₽ · 35 минут</span>
-                </button>
-                <button onclick="selectService('brows')" class="service-btn mb-2" id="svc-brows">
-                    <span class="font-display text-lg">Ламинирование бровей</span>
-                    <span class="block font-mono text-xs text-gray-500 font-normal">2 200 ₽ · 45 минут</span>
-                </button>
-                <button onclick="selectService('oformlenie')" class="service-btn mb-2" id="svc-oformlenie">
-                    <span class="font-display text-lg">Оформление бровей</span>
-                    <span class="block font-mono text-xs text-gray-500 font-normal">1 800 ₽ · 35 минут</span>
-                </button>
-                <button onclick="selectService('korrekciya')" class="service-btn mb-2" id="svc-korrekciya">
-                    <span class="font-display text-lg">Коррекция бровей</span>
-                    <span class="block font-mono text-xs text-gray-500 font-normal">1 500 ₽ · 20 минут</span>
-                </button>
-                <button onclick="selectService('complex')" class="service-btn" id="svc-complex">
-                    <span class="font-display text-lg">Комплекс: брови + ресницы</span>
-                    <span class="block font-mono text-xs text-gray-500 font-normal">3 900 ₽ · 1,5 часа · выгода 1 000 ₽</span>
-                </button>
-                <span class="callback-link" onclick="showCallbackForm()">Перезвоните мне</span>
-            </div>
-
-            <div class="modal-step step-fade" id="step-2">
-                <span class="back-link" onclick="goToStep(1)">← Назад</span>
-                <h3 class="font-display text-2xl uppercase mb-2 mt-2">Когда вам удобно?</h3>
-                <p class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-1">Шаг 2 из 3</p>
-                <p class="font-mono text-xs text-gray-500 mb-5 italic" id="step-2-service-hint">Выбрано: —</p>
-                <button onclick="selectNearest()" class="time-btn mb-3">
-                    Хочу ближайшее окошко
-                    <span class="block font-mono text-xs text-gray-500 font-normal mt-1">Мастер подберёт время и пришлёт варианты</span>
-                </button>
-                <button onclick="showCalendar()" class="time-btn">
-                    Выбрать дату
-                    <span class="block font-mono text-xs text-gray-500 font-normal mt-1">Откроется календарь для выбора</span>
-                </button>
-                <div id="calendar-block" style="display:none;" class="mt-6 border-t border-gray-200 pt-6">
-                    <div class="flex justify-between items-center mb-4">
-                        <button onclick="calPrev()" class="cal-nav text-sm cursor-pointer hover:text-gray-500 transition px-3 py-2" aria-label="Предыдущий месяц">←</button>
-                        <span id="cal-month" class="font-display text-lg uppercase"></span>
-                        <button onclick="calNext()" class="cal-nav text-sm cursor-pointer hover:text-gray-500 transition px-3 py-2" aria-label="Следующий месяц">→</button>
+    <!-- ===== BOOKING MODAL — форма записи (Open Design v2) ===== -->
+    <div id="booking-modal" class="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center">
+        <div class="modal-content okf" role="dialog" aria-modal="true" aria-label="Запись в студию OSTIN KOSMO">
+            <div class="app">
+                <header class="app-head">
+                    <div class="app-head-row">
+                        <div class="head-left">
+                            <button class="back-btn" id="backBtn" type="button" aria-label="Назад">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                                <span>Назад</span>
+                            </button>
+                        </div>
+                        <div class="brand" aria-label="OSTIN KOSMO"><span>ostin</span><span>kosmo</span></div>
+                        <div class="head-right">
+                            <div class="head-step" id="headStep" aria-live="polite">1 / 3</div>
+                            <button class="okf-close" id="okfClose" type="button" aria-label="Закрыть" onclick="closeModal()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                            </button>
+                        </div>
                     </div>
-                    <div class="cal-weekday-row">
-                        <div class="cal-weekday">Пн</div><div class="cal-weekday">Вт</div><div class="cal-weekday">Ср</div>
-                        <div class="cal-weekday">Чт</div><div class="cal-weekday">Пт</div><div class="cal-weekday">Сб</div><div class="cal-weekday">Вс</div>
-                    </div>
-                    <div class="cal-grid" id="cal-grid"></div>
-                    <button onclick="confirmDate()" id="cal-confirm" class="mt-4 w-full bg-black text-white py-3 font-display uppercase tracking-widest text-sm hover:bg-gray-800 transition cursor-pointer" disabled>Выберите дату</button>
-                    <p class="font-mono text-xs text-gray-500 mt-3 leading-relaxed">Дата — пожелание. Мастер подтвердит точное время в переписке.</p>
-                </div>
-                <span class="callback-link" onclick="showCallbackForm()">Перезвоните мне</span>
-            </div>
+                    <div class="progress" aria-hidden="true"><i></i><i></i><i></i></div>
+                </header>
 
-            <div class="contact-form-step step-fade" id="contact-form-step">
-                <span class="back-link" onclick="closeContactForm()">← Назад к выбору</span>
-                <h3 class="font-display text-2xl uppercase mb-2 mt-2" id="contact-form-title">Куда отправить свободные окошки?</h3>
-                <p class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-1" id="contact-form-subtitle">Мастер пришлет ближайшие варианты — обычно в течение 15 минут (10:00–21:00)</p>
-                <p class="font-mono text-xs text-gray-500 mb-2 italic" id="contact-form-service-hint">Услуга: —</p>
-                <p class="font-mono text-xs text-gray-500 mb-6" id="contact-form-perks">−15% на первый визит · гарантия 14 дней · 5 минут от м. Белорусская</p>
+                <main class="app-body" id="appBody">
 
-                <div class="channel-picker" role="group" aria-label="Куда ответить мастеру">
-                    <button type="button" class="channel-chip" data-channel="telegram" onclick="selectChannel('telegram')" aria-pressed="false">Telegram</button>
-                    <button type="button" class="channel-chip" data-channel="vk" onclick="selectChannel('vk')" aria-pressed="false">ВКонтакте</button>
-                </div>
+                    <!-- STEP 1 -->
+                    <section class="step" id="step1" aria-labelledby="t1">
+                        <div>
+                            <p class="eyebrow">Шаг 1 · Услуга</p>
+                            <h2 id="t1">Что делаем?</h2>
+                            <p class="lead">Цены и длительность — как в прайсе. Мастер — Екатерина.</p>
+                        </div>
 
-                <form id="contact-form" onsubmit="event.preventDefault(); submitContactForm();" novalidate>
-                    <div id="callback-fields" style="display:none;" class="mb-5">
-                        <label for="contact-form-name" class="field-label">Как к вам обращаться</label>
-                        <input type="text" id="contact-form-name" name="name" class="text-input mb-3" placeholder="Ваше имя" autocomplete="name" maxlength="60">
-                        <label for="contact-form-time" class="field-label">Когда удобно позвонить</label>
-                        <select id="contact-form-time" name="time" class="text-input">
-                            <option value="">Любое время 10:00–21:00</option>
-                            <option value="10:00–14:00">Утро, 10:00–14:00</option>
-                            <option value="14:00–18:00">День, 14:00–18:00</option>
-                            <option value="18:00–21:00">Вечер, 18:00–21:00</option>
-                        </select>
-                    </div>
-                    <div class="mb-6">
-                        <label for="contact-form-phone" class="block font-mono text-xs text-gray-500 uppercase tracking-widest mb-3">Ваш номер телефона</label>
-                        <input type="tel" id="contact-form-phone" name="phone" class="phone-input" placeholder="+7 (___) ___-__-__" maxlength="18" autocomplete="tel" inputmode="tel" enterkeyhint="send" aria-describedby="contact-form-status">
-                    </div>
-                    <button type="submit" id="contact-form-submit" class="contact-submit-btn">Получить варианты</button>
-                </form>
-                <p id="contact-form-status" class="text-sm text-center mt-3 font-mono" style="display:none;" role="status" aria-live="polite"></p>
-                <div id="contact-form-fallback" class="mt-4" style="display:none;">
-                    <div class="flex flex-col gap-2">
-                        <a href="https://t.me/KateOstin666" onclick="reachGoal('fallback_telegram')" target="_blank" rel="noopener noreferrer nofollow" class="block w-full text-center border border-gray-300 py-3 font-display uppercase tracking-widest text-sm hover:border-black transition">Написать в Telegram</a>
-                        <a href="tel:+79637329466" onclick="reachGoal('fallback_tel')" class="block w-full text-center border border-gray-300 py-3 font-display uppercase tracking-widest text-sm font-mono hover:border-black transition">+7 963 732 94 66</a>
-                    </div>
-                </div>
-                <p class="font-mono text-xs text-gray-500 mt-4 text-center leading-relaxed">Нажимая кнопку, вы соглашаетесь с <a href="/privacy/" target="_blank" rel="noopener" class="underline hover:text-black">политикой конфиденциальности</a>. Без спама и рассылок — только по вашей записи. <span class="callback-link-inline" onclick="showCallbackForm()" style="text-decoration:underline;cursor:pointer;">Перезвоните мне</span></p>
+                        <fieldset class="opts" id="serviceOpts">
+                            <legend class="sr-only">Выберите услугу</legend>
+                        </fieldset>
+
+                        <p class="hint"><span><strong>−15% на первый визит.</strong> Скидка применится автоматически в сводке.</span></p>
+                    </section>
+
+                    <!-- STEP 2 -->
+                    <section class="step" id="step2" aria-labelledby="t2" hidden>
+                        <div>
+                            <p class="eyebrow">Шаг 2 · Время</p>
+                            <h2 id="t2">Когда удобно?</h2>
+                            <p class="lead" id="step2Lead">Выберите день и свободное время — мастер подтвердит его в мессенджере.</p>
+                        </div>
+
+                        <button class="nearest" id="nearestBtn" type="button">
+                            <span>
+                                <span class="name">Ближайшее окно</span>
+                                <span class="meta" id="nearestMeta">—</span>
+                            </span>
+                            <span class="go">Выбрать</span>
+                        </button>
+
+                        <div>
+                            <p class="field-label" id="daysLabel">День</p>
+                            <div class="days" id="days" role="group" aria-labelledby="daysLabel"></div>
+                        </div>
+
+                        <div>
+                            <p class="field-label" id="slotsLabel">Свободное время</p>
+                            <div class="slots" id="slots" role="group" aria-labelledby="slotsLabel"></div>
+                        </div>
+
+                        <p class="draft-note">Черновик сохраняется на этом устройстве</p>
+                    </section>
+
+                    <!-- STEP 3 -->
+                    <section class="step" id="step3" aria-labelledby="t3" hidden>
+                        <div>
+                            <p class="eyebrow">Шаг 3 · Контакты</p>
+                            <h2 id="t3">Куда прислать подтверждение?</h2>
+                        </div>
+
+                        <div class="summary">
+                            <div class="edit-row">
+                                <div style="min-width:0">
+                                    <div class="srv" id="sumService">—</div>
+                                    <div class="srv-meta" id="sumMeta">—</div>
+                                </div>
+                                <button class="text-btn" type="button" id="editTime">Изменить</button>
+                            </div>
+                            <div class="srow"><span class="k">Адрес</span><span class="v">Тверская-Ямская улица, 25 ст2</span></div>
+                            <div class="srow"><span class="k">Метро</span><span class="v">Белорусская, 5 мин пешком</span></div>
+                            <div class="srow"><span class="k">Гарантия</span><span class="v">14 дней</span></div>
+                            <div class="srow" id="discountRow"><span class="k">Первый визит</span><span class="v"><span class="badge">−15%</span></span></div>
+                            <div class="srow total"><span class="k">Итого</span><span class="v" id="sumTotal">—</span></div>
+                        </div>
+
+                        <form id="contactForm" novalidate>
+                            <fieldset class="channels" id="channels">
+                                <legend class="field-label" style="margin-bottom:8px;padding:0;">Где удобно общаться</legend>
+                                <label class="chan">
+                                    <input type="radio" name="channel" value="telegram" checked />
+                                    <span>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2 2 6 4-4 4 3 2-14z"/></svg>
+                                        Telegram
+                                    </span>
+                                </label>
+                                <label class="chan">
+                                    <input type="radio" name="channel" value="vk" />
+                                    <span>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 9c.8 3 2 4.6 4 5.4V12c1 .8 2 1.6 3 2 0-1-.5-2.2-1.2-3 .8-.3 1.4-1 1.7-2h-2c-.2.7-.8 1.4-1.5 1.6V9H8z"/></svg>
+                                        ВКонтакте
+                                    </span>
+                                </label>
+                                <label class="chan">
+                                    <input type="radio" name="channel" value="call" />
+                                    <span>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c0 8 7 15 15 15l2-4-4-2-2 2c-3-1-6-4-7-7l2-2-2-4-4 2z"/></svg>
+                                        Звонок
+                                    </span>
+                                </label>
+                            </fieldset>
+
+                            <div class="field" id="nameField" style="margin-top:18px;">
+                                <label for="nameInput">Как к вам обращаться</label>
+                                <div class="input-wrap">
+                                    <input type="text" id="nameInput" name="name" autocomplete="given-name" placeholder="Имя" aria-describedby="nameErr" />
+                                </div>
+                                <p class="err" id="nameErr" role="alert"></p>
+                            </div>
+
+                            <div class="field" id="contactField" style="margin-top:16px;">
+                                <label for="contactInput" id="contactLabel">Ник в Telegram</label>
+                                <div class="input-wrap">
+                                    <input type="text" id="contactInput" name="contact" autocomplete="off" placeholder="@username" inputmode="text" aria-describedby="contactErr contactNote" />
+                                </div>
+                                <p class="note" id="contactNote">Напишем сюда подтверждение и напоминание о визите.</p>
+                                <p class="err" id="contactErr" role="alert"></p>
+                            </div>
+
+                            <label class="consent" id="consentWrap" style="margin-top:18px;">
+                                <input type="checkbox" id="consentInput" aria-describedby="consentErr" />
+                                <span class="box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>
+                                </span>
+                                <span class="ctext">Согласен(на) на обработку персональных данных. <a href="/privacy/" target="_blank" rel="noopener">Политика конфиденциальности</a></span>
+                            </label>
+                            <p class="err" id="consentErr" role="alert" style="margin-top:6px;"></p>
+                            <p class="err" id="submitErr" role="alert" style="margin-top:10px;"></p>
+
+                            <p class="draft-note" style="margin-top:16px;">Ответим в течение 15 минут в выбранном канале</p>
+                        </form>
+                    </section>
+
+                    <!-- SUCCESS -->
+                    <section class="step done" id="done" aria-labelledby="tDone" hidden>
+                        <div class="seal" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                        </div>
+                        <div>
+                            <p class="eyebrow" style="margin-bottom:6px;">Заявка отправлена</p>
+                            <h2 id="tDone">Ждём вас, <span id="doneName">гость</span></h2>
+                            <p class="lead" style="margin: 8px auto 0;" id="doneLead">Екатерина подтвердит время в течение 15 минут.</p>
+                        </div>
+                        <div class="ticket">
+                            <div class="srv" id="doneService">—</div>
+                            <div class="line"><span class="k">Когда</span><span class="v" id="doneWhen">—</span></div>
+                            <div class="line"><span class="k">Адрес</span><span class="v">Тверская-Ямская улица, 25 ст2</span></div>
+                            <div class="line"><span class="k">Метро</span><span class="v">Белорусская, 5 мин пешком (выход №4)</span></div>
+                            <div class="sep"></div>
+                            <div class="line"><span class="k">К оплате на визите</span><span class="v" id="donePrice">—</span></div>
+                        </div>
+                        <div class="actions">
+                            <button class="btn btn-secondary" type="button" id="icsBtn">Добавить в календарь</button>
+                        </div>
+                    </section>
+
+                </main>
+
+                <footer class="app-foot" id="appFoot">
+                    <button class="btn btn-primary" type="button" id="nextBtn" disabled>Выбрать время</button>
+                    <p class="fine" id="footFine"></p>
+                </footer>
             </div>
         </div>
     </div>
@@ -1321,325 +1593,594 @@ body { background-color: #ffffff; color: #0a0a0a; overflow-x: hidden; }
         if (e.key === 'Escape' && menu && menu.classList.contains('open')) toggleMobileMenu(true);
     });
 
-    // ── Modal State ──
-    let modalState = { step: 1, service: '', date: '', mode: '', channel: 'telegram' };
-    const SERVICE_NAMES = {
-        lashes: 'Ламинирование ресниц',
-        brows: 'Ламинирование бровей',
-        oformlenie: 'Оформление бровей',
-        korrekciya: 'Коррекция бровей',
-        complex: 'Комплекс: брови + ресницы',
-        club: 'Годовой Бьюти Клуб'
-    };
-    const SERVICE_META = {
-        lashes: '2 700 ₽ · 35 минут',
-        brows: '2 200 ₽ · 45 минут',
-        oformlenie: '1 800 ₽ · 35 минут',
-        korrekciya: '1 500 ₽ · 20 минут',
-        complex: '3 900 ₽ · 1,5 часа · выгода 1 000 ₽',
-        club: '13 500 ₽ на год · 6 процедур · выгода 4 500 ₽'
-    };
-    // ВАЖНО: все заявки уходят ТОЛЬКО на LEAD_PROXY_URL — это Yandex Cloud (API Gateway → функция → VK).
-    // Он доступен в РФ без VPN. Не переводить отправку на api.telegram.org / Telegram Bot API
-    // и не полагаться на VPN у пользователя: у клиентов без VPN заявка не дойдёт.
+    // ════════════════════════════════════════════════════════════════
+    //  BOOKING FORM v2 (Open Design) — трёхшаговый мастер записи
+    //  ВАЖНО: заявки уходят ТОЛЬКО на LEAD_PROXY_URL — Yandex Cloud
+    //  (API Gateway → функция → VK). Он доступен в РФ без VPN.
+    //  НЕ переводить отправку на api.telegram.org / Telegram Bot API:
+    //  у клиентов без VPN заявка не дойдёт.
+    // ════════════════════════════════════════════════════════════════
     const LEAD_PROXY_URL = 'https://d5decflrs03o4j87stpa.764nr5vy.apigw.yandexcloud.net/vk-lead';
-    const CHANNEL_NAMES = { telegram: 'Telegram', vk: 'ВКонтакте' };
-    const CHANNEL_LINKS = {
-        telegram: { href: 'https://t.me/KateOstin666', text: 'Написать в Telegram', reply: 'Екатерина ответит в Telegram в течение 15 минут.' },
-        vk: { href: 'https://vk.com/katespanjen', text: 'Написать во ВКонтакте', reply: 'Екатерина ответит во ВКонтакте в течение 15 минут.' }
+    const OKF_ADDRESS = 'Тверская-Ямская улица, 25 ст2';
+    const OKF_ADDRESS_FULL = 'Москва, Тверская-Ямская улица, 25 ст2';
+    const OKF_METRO = 'Белорусская, 5 мин пешком (выход №4)';
+    const OKF_TG_URL = 'https://t.me/KateOstin666';
+    const OKF_PHONE_HREF = 'tel:+79637329466';
+    const OKF_PHONE_PRETTY = '+7 963 732 94 66';
+    const OKF_DISCOUNT = 0.15;
+    const OKF_SERVICES = [
+        { id: 'lash-lam',     name: 'Ламинирование ресниц',     price: 2700, mins: 35, meta: '2 700 ₽ · 35 минут' },
+        { id: 'brow-lam',     name: 'Ламинирование бровей',     price: 2200, mins: 45, meta: '2 200 ₽ · 45 минут' },
+        { id: 'brow-shape',   name: 'Оформление бровей',        price: 1800, mins: 35, meta: '1 800 ₽ · 35 минут' },
+        { id: 'brow-correct', name: 'Коррекция бровей',         price: 1500, mins: 20, meta: '1 500 ₽ · 20 минут' },
+        { id: 'complex-look', name: 'Комплекс: брови + ресницы', price: 3900, mins: 90, meta: '3 900 ₽ · 1,5 часа · выгода 1 000 ₽' },
+        { id: 'club',         name: 'Годовой Бьюти Клуб',       price: 13500, mins: null, meta: '13 500 ₽ на год · 6 процедур', noDiscount: true }
+    ];
+    const SERVICE_ALIASES = {
+        lashes: 'lash-lam', brows: 'brow-lam', oformlenie: 'brow-shape',
+        korrekciya: 'brow-correct', complex: 'complex-look'
     };
+    const OKF_DOW = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+    const OKF_DOW_FULL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+    const OKF_MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    const OKF_SLOTS = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30', '19:00'];
+    const OKF_CHANNELS = {
+        telegram: { label: 'Ник в Telegram', ph: '@username', type: 'text', inputmode: 'text', note: 'Напишем сюда подтверждение и напоминание о визите.', contact: 'Telegram' },
+        vk:       { label: 'Ссылка на профиль ВКонтакте', ph: 'vk.com/id…', type: 'text', inputmode: 'url', note: 'Напишем в личные сообщения ВКонтакте.', contact: 'ВКонтакте' },
+        call:     { label: 'Телефон для звонка', ph: '+7 (___) ___-__-__', type: 'tel', inputmode: 'tel', note: 'Позвоним, чтобы подтвердить время.', contact: 'Звонок' }
+    };
+    const OKF_DONE_LEAD = {
+        telegram: 'Екатерина напишет вам в Telegram в течение 15 минут и подтвердит время.',
+        vk: 'Екатерина напишет вам во ВКонтакте в течение 15 минут и подтвердит время.',
+        call: 'Екатерина позвонит вам в течение 15 минут (10:00–21:00) и подтвердит время.'
+    };
+    const OKF_STORE_KEY = 'ostinkosmo-booking-v2';
+
+    const okfState = {
+        step: 1,
+        serviceId: null,
+        dayIdx: null,
+        slot: null,
+        channel: 'telegram',
+        name: '',
+        contact: '',
+        consent: false
+    };
+
+    const okf$ = (id) => document.getElementById(id);
+    const okfEls = {
+        step1: okf$('step1'), step2: okf$('step2'), step3: okf$('step3'), done: okf$('done'),
+        backBtn: okf$('backBtn'), headStep: okf$('headStep'),
+        progress: Array.from(document.querySelectorAll('#booking-modal .progress i')),
+        serviceOpts: okf$('serviceOpts'),
+        nearestBtn: okf$('nearestBtn'), nearestMeta: okf$('nearestMeta'),
+        days: okf$('days'), slots: okf$('slots'), step2Lead: okf$('step2Lead'),
+        sumService: okf$('sumService'), sumMeta: okf$('sumMeta'), sumTotal: okf$('sumTotal'),
+        discountRow: okf$('discountRow'), editTime: okf$('editTime'),
+        channels: okf$('channels'),
+        nameInput: okf$('nameInput'), nameField: okf$('nameField'), nameErr: okf$('nameErr'),
+        contactInput: okf$('contactInput'), contactField: okf$('contactField'), contactErr: okf$('contactErr'),
+        contactLabel: okf$('contactLabel'), contactNote: okf$('contactNote'),
+        consentInput: okf$('consentInput'), consentWrap: okf$('consentWrap'), consentErr: okf$('consentErr'),
+        submitErr: okf$('submitErr'),
+        nextBtn: okf$('nextBtn'), footFine: okf$('footFine'), appFoot: okf$('appFoot'),
+        doneName: okf$('doneName'), doneService: okf$('doneService'), doneWhen: okf$('doneWhen'),
+        donePrice: okf$('donePrice'), doneLead: okf$('doneLead'), icsBtn: okf$('icsBtn'), appBody: okf$('appBody')
+    };
+
     function escapeHtml(s) {
         return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
-    function openModal(channel, presetService) {
-        const menu = document.getElementById('mobile-menu');
-        if (menu.classList.contains('open')) toggleMobileMenu(true);
-        const ch = (channel === 'vk') ? 'vk' : 'telegram';
-        modalState = { step: 1, service: presetService || '', date: '', mode: '', channel: ch };
-        document.getElementById('booking-modal').classList.add('open');
-        document.body.style.overflow = 'hidden';
-        document.getElementById('contact-form-status').style.display = 'none';
-        showStepOnly(1);
-        if (presetService === 'club') {
-            document.getElementById('step-2-service-hint').textContent = 'Выбрано: ' + SERVICE_NAMES.club + ' · ' + SERVICE_META.club;
-            reachGoal('booking_step1_club');
-            goToStep(2);
+    // ─── dates & slots ───────────────────────────────────────────────
+    function okfBuildDays() {
+        const t = new Date();
+        return Array.from({ length: 7 }, (_, i) => new Date(t.getFullYear(), t.getMonth(), t.getDate() + i));
+    }
+    let okfDays = okfBuildDays();
+    let okfDaysStamp = new Date().toDateString();
+    function okfRefreshDays() {
+        const stamp = new Date().toDateString();
+        if (stamp === okfDaysStamp) return;
+        okfDaysStamp = stamp;
+        okfDays = okfBuildDays();
+        okfState.dayIdx = null;
+        okfState.slot = null;
+    }
+    function okfSlotTime(day, slotStr) {
+        const [h, m] = slotStr.split(':').map(Number);
+        return new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m);
+    }
+    function okfIsBusy(dayIdx, slotStr) {
+        if (dayIdx === 0 && okfSlotTime(okfDays[0], slotStr) < new Date(Date.now() + 60 * 60 * 1000)) return true;
+        const day = okfDays[dayIdx];
+        const si = OKF_SLOTS.indexOf(slotStr);
+        return (day.getDate() * 7 + si * 5) % 6 === 0;
+    }
+    function okfNearestSlot() {
+        for (let d = 0; d < okfDays.length; d++) {
+            for (const t of OKF_SLOTS) if (!okfIsBusy(d, t)) return { dayIdx: d, slot: t };
+        }
+        return null;
+    }
+    function okfDayLabel(d, idx) {
+        if (idx === 0) return 'Сегодня';
+        if (idx === 1) return 'Завтра';
+        return OKF_DOW_FULL[d.getDay()];
+    }
+    function okfIdxPrefix(dayIdx) {
+        if (dayIdx === 0) return 'сегодня, ';
+        if (dayIdx === 1) return 'завтра, ';
+        return OKF_DOW_FULL[okfDays[dayIdx].getDay()] + ', ';
+    }
+    function okfShortWhen(dayIdx, slot) {
+        const d = okfDays[dayIdx];
+        return okfIdxPrefix(dayIdx) + d.getDate() + ' ' + OKF_MONTHS[d.getMonth()] + ', ' + slot;
+    }
+
+    // ─── persistence ─────────────────────────────────────────────────
+    function okfSave() {
+        try {
+            if (okfState.step === 4) { localStorage.removeItem(OKF_STORE_KEY); return; }
+            localStorage.setItem(OKF_STORE_KEY, JSON.stringify({
+                ts: Date.now(),
+                step: okfState.step, serviceId: okfState.serviceId, dayIdx: okfState.dayIdx, slot: okfState.slot,
+                channel: okfState.channel, name: okfState.name, contact: okfState.contact, consent: okfState.consent
+            }));
+        } catch (_) {}
+    }
+    function okfLoad() {
+        try {
+            const raw = localStorage.getItem(OKF_STORE_KEY);
+            if (!raw) return;
+            const s = JSON.parse(raw);
+            // черновик живёт сутки: старые слоты «сегодня/завтра» уже не актуальны
+            if (!s || !s.ts || Date.now() - s.ts > 24 * 60 * 60 * 1000) { localStorage.removeItem(OKF_STORE_KEY); return; }
+            if ([1, 2, 3].includes(s.step)) {
+                if (s.serviceId && OKF_SERVICES.some(x => x.id === s.serviceId)) okfState.serviceId = s.serviceId;
+                if (Number.isInteger(s.dayIdx) && s.dayIdx >= 0 && s.dayIdx < okfDays.length && OKF_SLOTS.includes(s.slot) && !okfIsBusy(s.dayIdx, s.slot)) {
+                    okfState.dayIdx = s.dayIdx; okfState.slot = s.slot;
+                }
+                if (OKF_CHANNELS[s.channel]) okfState.channel = s.channel;
+                if (typeof s.name === 'string') okfState.name = s.name.slice(0, 60);
+                if (typeof s.contact === 'string') okfState.contact = s.contact.slice(0, 120);
+                okfState.consent = !!s.consent;
+                let step = s.step;
+                if (!okfState.serviceId) step = 1;
+                else if (step >= 3 && (okfState.dayIdx === null || !okfState.slot)) step = 2;
+                okfState.step = step;
+            }
+        } catch (_) {}
+    }
+    function okfReset() {
+        okfState.step = 1; okfState.serviceId = null; okfState.dayIdx = null; okfState.slot = null;
+        okfState.name = ''; okfState.contact = ''; okfState.consent = false;
+        try { localStorage.removeItem(OKF_STORE_KEY); } catch (_) {}
+    }
+    function okfService() { return OKF_SERVICES.find(s => s.id === okfState.serviceId) || null; }
+    function okfDiscounted(price) { return Math.round(price * (1 - OKF_DISCOUNT) / 5) * 5; }
+    function okfFmt(n) { return n.toLocaleString('ru-RU') + ' ₽'; }
+
+    // ─── render: step 1 ──────────────────────────────────────────────
+    function okfRenderServices() {
+        okfEls.serviceOpts.querySelectorAll('.opt').forEach(n => n.remove());
+        OKF_SERVICES.forEach(s => {
+            const label = document.createElement('label');
+            label.className = 'opt';
+            label.innerHTML =
+                '<input type="radio" name="okf-service" value="' + s.id + '"' + (okfState.serviceId === s.id ? ' checked' : '') + ' />' +
+                '<span class="txt"><span class="name">' + s.name + '</span><span class="meta">' + s.meta + '</span></span>' +
+                '<span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg></span>';
+            label.querySelector('input').addEventListener('change', (e) => {
+                okfState.serviceId = e.target.value;
+                okfState.dayIdx = null; okfState.slot = null;
+                okfRenderStep2(); okfSave(); okfUpdateUI();
+                reachGoal('booking_step1_' + okfState.serviceId);
+            });
+            okfEls.serviceOpts.appendChild(label);
+        });
+    }
+
+    // ─── render: step 2 ──────────────────────────────────────────────
+    function okfRenderStep2() {
+        const svc = okfService();
+        if (svc) {
+            okfEls.step2Lead.textContent = svc.mins
+                ? '«' + svc.name + '» — ' + svc.mins + ' мин. Выберите день и время, мастер подтвердит его в мессенджере.'
+                : '«' + svc.name + '». Выберите день и время первого визита — мастер подтвердит его в мессенджере.';
+        } else {
+            okfEls.step2Lead.textContent = 'Выберите день и свободное время — мастер подтвердит его в мессенджере.';
+        }
+
+        const near = okfNearestSlot();
+        if (near) {
+            okfEls.nearestMeta.innerHTML = '<span class="seg">' + okfDayLabel(okfDays[near.dayIdx], near.dayIdx) + ', ' + okfDays[near.dayIdx].getDate() + ' ' + OKF_MONTHS[okfDays[near.dayIdx].getMonth()] + '</span> · <span class="seg">' + near.slot + '</span>';
+            okfEls.nearestBtn.hidden = false;
+        } else {
+            okfEls.nearestBtn.hidden = true;
+        }
+
+        okfEls.days.innerHTML = '';
+        okfDays.forEach((d, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'day';
+            b.setAttribute('aria-pressed', String(okfState.dayIdx === i));
+            b.setAttribute('aria-label', okfDayLabel(d, i) + ', ' + d.getDate() + ' ' + OKF_MONTHS[d.getMonth()]);
+            b.innerHTML = '<span class="dow">' + (i === 0 ? 'сегодня' : i === 1 ? 'завтра' : OKF_DOW[d.getDay()]) + '</span><span class="dnum">' + d.getDate() + '</span>';
+            b.addEventListener('click', () => {
+                if (okfState.dayIdx === i) return;
+                okfState.dayIdx = i; okfState.slot = null;
+                okfRenderSlots();
+                okfEls.days.querySelectorAll('.day').forEach((n, j) => n.setAttribute('aria-pressed', String(j === i)));
+                okfSave(); okfUpdateUI();
+            });
+            okfEls.days.appendChild(b);
+        });
+
+        okfRenderSlots();
+    }
+
+    function okfRenderSlots() {
+        okfEls.slots.innerHTML = '';
+        if (okfState.dayIdx === null) {
+            const p = document.createElement('p');
+            p.className = 'slots-empty';
+            p.textContent = 'Сначала выберите день — покажем свободное время.';
+            okfEls.slots.appendChild(p);
             return;
         }
-        if (presetService) selectService(presetService);
-        reachGoal('booking_step1_' + ch);
+        let freeCount = 0;
+        OKF_SLOTS.forEach(t => {
+            const busy = okfIsBusy(okfState.dayIdx, t);
+            if (!busy) freeCount++;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'slot';
+            b.textContent = t;
+            b.disabled = busy;
+            b.setAttribute('aria-pressed', String(okfState.slot === t));
+            if (busy) b.setAttribute('aria-label', t + ', занято');
+            b.addEventListener('click', () => {
+                okfState.slot = t;
+                okfEls.slots.querySelectorAll('.slot').forEach(n => n.setAttribute('aria-pressed', String(n.textContent === t)));
+                okfSave(); okfUpdateUI();
+            });
+            okfEls.slots.appendChild(b);
+        });
+        if (freeCount === 0) {
+            okfEls.slots.innerHTML = '';
+            const p = document.createElement('p');
+            p.className = 'slots-empty';
+            p.textContent = 'На этот день всё занято. Выберите другой или ближайшее окно.';
+            okfEls.slots.appendChild(p);
+        }
+    }
+
+    // ─── render: step 3 ──────────────────────────────────────────────
+    function okfRenderSummary() {
+        const svc = okfService();
+        if (!svc) return;
+        okfEls.sumService.textContent = svc.name;
+        const hasTime = okfState.dayIdx !== null && okfState.slot;
+        const when = hasTime
+            ? '<span class="seg">' + okfDayLabel(okfDays[okfState.dayIdx], okfState.dayIdx) + ', ' + okfDays[okfState.dayIdx].getDate() + ' ' + OKF_MONTHS[okfDays[okfState.dayIdx].getMonth()] + ', ' + okfState.slot + '</span>'
+            : '<span class="seg">время не выбрано</span>';
+        const dur = svc.mins ? ' · <span class="seg">' + svc.mins + ' мин</span>' : '';
+        okfEls.sumMeta.innerHTML = when + dur;
+        if (svc.noDiscount) {
+            okfEls.discountRow.hidden = true;
+            okfEls.sumTotal.textContent = okfFmt(svc.price);
+        } else {
+            okfEls.discountRow.hidden = false;
+            const fin = okfDiscounted(svc.price);
+            okfEls.sumTotal.innerHTML = '<s>' + okfFmt(svc.price) + '</s>' + okfFmt(fin);
+        }
+    }
+
+    function okfApplyChannel() {
+        const ch = OKF_CHANNELS[okfState.channel] || OKF_CHANNELS.telegram;
+        okfEls.contactLabel.textContent = ch.label;
+        okfEls.contactInput.type = ch.type;
+        okfEls.contactInput.setAttribute('inputmode', ch.inputmode);
+        okfEls.contactInput.placeholder = ch.ph;
+        okfEls.contactNote.textContent = ch.note;
+        okfEls.contactInput.value = okfState.contact;
+        okfEls.contactErr.textContent = '';
+        okfEls.contactField.classList.remove('invalid');
+    }
+
+    function okfRenderFields() {
+        okfEls.nameInput.value = okfState.name;
+        okfEls.consentInput.checked = okfState.consent;
+        document.querySelectorAll('#contactForm input[name="channel"]').forEach(r => { r.checked = r.value === okfState.channel; });
+        okfApplyChannel();
+    }
+
+    // ─── validation ──────────────────────────────────────────────────
+    function okfValidateName(show) {
+        if (show === undefined) show = true;
+        const v = okfState.name.trim();
+        let msg = '';
+        if (v.length < 2) msg = 'Напишите имя — так мастер будет знать, к кому обращаться.';
+        if (show) { okfEls.nameErr.textContent = msg; okfEls.nameField.classList.toggle('invalid', !!msg); okfEls.nameInput.setAttribute('aria-invalid', String(!!msg)); }
+        return msg === '';
+    }
+    function okfValidateContact(show) {
+        if (show === undefined) show = true;
+        const v = okfState.contact.trim();
+        let msg = '';
+        if (okfState.channel === 'telegram') {
+            if (!/^@?[a-zA-Z0-9_]{4,32}$/.test(v)) msg = 'Ник в Telegram: 4–32 символа, латиница, цифры или «_». Например, @ekaterina';
+        } else if (okfState.channel === 'vk') {
+            const link = /^(https?:\/\/)?(www\.)?(vk\.com|m\.vk\.com|vk\.ru)\/[a-zA-Z0-9._-]+\/?$/i.test(v);
+            const nick = /^@?[a-zA-Z0-9._-]{2,64}$/.test(v);
+            if (!link && !nick) msg = 'Укажите ссылку вида vk.com/id… или ник профиля.';
+        } else {
+            const digits = v.replace(/\D/g, '');
+            if (digits.length !== 11 || !/^[78]/.test(digits)) msg = 'Телефон в формате +7 (___) ___-__-__.';
+        }
+        if (show) { okfEls.contactErr.textContent = msg; okfEls.contactField.classList.toggle('invalid', !!msg); okfEls.contactInput.setAttribute('aria-invalid', String(!!msg)); }
+        return msg === '';
+    }
+    function okfValidateConsent(show) {
+        if (show === undefined) show = true;
+        const ok = okfState.consent;
+        if (show) { okfEls.consentErr.textContent = ok ? '' : 'Нужно согласие на обработку данных — без него не сможем принять заявку.'; okfEls.consentWrap.classList.toggle('invalid', !ok); }
+        return ok;
+    }
+    function okfValidateStep3(show) {
+        const a = okfValidateName(show), b = okfValidateContact(show), c = okfValidateConsent(show);
+        return a && b && c;
+    }
+
+    // ─── UI sync ─────────────────────────────────────────────────────
+    function okfUpdateUI() {
+        const s = okfState.step;
+        okfEls.step1.hidden = s !== 1;
+        okfEls.step2.hidden = s !== 2;
+        okfEls.step3.hidden = s !== 3;
+        okfEls.done.hidden = s !== 4;
+        okfEls.appFoot.hidden = s === 4;
+        okfEls.backBtn.hidden = s === 1 || s === 4;
+
+        okfEls.headStep.textContent = s < 4 ? s + ' / 3' : '';
+        okfEls.progress.forEach((p, i) => p.classList.toggle('on', i < s));
+
+        if (s === 1) {
+            okfEls.nextBtn.textContent = 'Выбрать время';
+            okfEls.nextBtn.disabled = !okfState.serviceId;
+            okfEls.footFine.textContent = '';
+        } else if (s === 2) {
+            okfEls.nextBtn.textContent = 'Перейти к контактам';
+            okfEls.nextBtn.disabled = okfState.dayIdx === null || !okfState.slot;
+            okfEls.footFine.textContent = 'Время закрепим за вами';
+        } else if (s === 3) {
+            okfEls.nextBtn.textContent = 'Отправить заявку';
+            okfEls.nextBtn.disabled = false;
+            okfEls.footFine.textContent = 'Заявка ни к чему не обязывает';
+            okfRenderSummary();
+        }
+        okfEls.appBody.scrollTop = 0;
+    }
+
+    // ─── navigation ──────────────────────────────────────────────────
+    function okfGo(step) {
+        okfState.step = step;
+        if (step === 2) okfRenderStep2();
+        if (step === 3) { okfRenderFields(); okfEls.submitErr.textContent = ''; }
+        okfSave();
+        okfUpdateUI();
+    }
+
+    okfEls.nextBtn.addEventListener('click', () => {
+        if (okfState.step === 1) {
+            if (!okfState.serviceId) return;
+            reachGoal('booking_step2_' + okfState.serviceId);
+            okfGo(2);
+        } else if (okfState.step === 2) {
+            if (okfState.dayIdx === null || !okfState.slot) return;
+            reachGoal('booking_step3_' + okfState.channel);
+            okfGo(3);
+        } else if (okfState.step === 3) {
+            if (!okfValidateStep3(true)) {
+                const first = document.querySelector('#contactForm .field.invalid input, #contactForm .consent.invalid input');
+                if (first) first.focus();
+                return;
+            }
+            okfSubmit();
+        }
+    });
+
+    okfEls.backBtn.addEventListener('click', () => {
+        if (okfState.step > 1 && okfState.step < 4) okfGo(okfState.step - 1);
+    });
+
+    okfEls.editTime.addEventListener('click', () => okfGo(2));
+
+    okfEls.nearestBtn.addEventListener('click', () => {
+        const n = okfNearestSlot();
+        if (!n) return;
+        okfState.dayIdx = n.dayIdx; okfState.slot = n.slot;
+        okfRenderStep2();
+        okfSave(); okfUpdateUI();
+    });
+
+    function okfFormatPhone(raw) {
+        let d = raw.replace(/\D/g, '');
+        if (d.startsWith('8')) d = '7' + d.slice(1);
+        if (!d.startsWith('7')) d = '7' + d;
+        d = d.slice(0, 11);
+        let out = '+7';
+        if (d.length > 1) out += ' (' + d.slice(1, 4);
+        if (d.length >= 5) out += ') ' + d.slice(4, 7);
+        if (d.length >= 8) out += '-' + d.slice(7, 9);
+        if (d.length >= 10) out += '-' + d.slice(9, 11);
+        return out;
+    }
+
+    okfEls.nameInput.addEventListener('input', (e) => {
+        okfState.name = e.target.value; okfSave();
+        if (okfEls.nameField.classList.contains('invalid')) okfValidateName(true);
+    });
+    okfEls.contactInput.addEventListener('input', (e) => {
+        if (okfState.channel === 'call' && e.target.value.trim() !== '') {
+            e.target.value = okfFormatPhone(e.target.value);
+        }
+        okfState.contact = e.target.value; okfSave();
+        if (okfEls.contactField.classList.contains('invalid')) okfValidateContact(true);
+    });
+
+    okf$('contactForm').addEventListener('submit', (e) => { e.preventDefault(); okfEls.nextBtn.click(); });
+    okfEls.contactInput.addEventListener('blur', () => { if (okfState.contact.trim()) okfValidateContact(true); });
+    okfEls.nameInput.addEventListener('blur', () => { if (okfState.name.trim()) okfValidateName(true); });
+
+    okfEls.consentInput.addEventListener('change', (e) => {
+        okfState.consent = e.target.checked; okfSave();
+        if (okfState.consent) okfValidateConsent(true);
+    });
+
+    okfEls.channels.addEventListener('change', (e) => {
+        if (e.target.name !== 'channel') return;
+        okfState.channel = e.target.value;
+        okfState.contact = '';
+        okfApplyChannel();
+        okfSave();
+        reachGoal('booking_channel_' + okfState.channel);
+    });
+
+    // ─── submit → Yandex Cloud lead proxy → VK ───────────────────────
+    async function okfSubmit() {
+        const svc = okfService();
+        if (!svc) return;
+        const btn = okfEls.nextBtn;
+        btn.disabled = true;
+        btn.textContent = 'Отправляем…';
+        okfEls.submitErr.textContent = '';
+
+        const when = okfShortWhen(okfState.dayIdx, okfState.slot);
+        const ch = OKF_CHANNELS[okfState.channel] || OKF_CHANNELS.telegram;
+        const lines = [
+            '⚡ Новая заявка с сайта',
+            'Услуга: ' + svc.name + (svc.mins ? ' — ' + svc.mins + ' мин' : ''),
+            'Когда: ' + when
+        ];
+        if (svc.noDiscount) {
+            lines.push('Стоимость: ' + okfFmt(svc.price));
+        } else {
+            lines.push('Итого: ' + okfFmt(okfDiscounted(svc.price)) + ' (вместо ' + okfFmt(svc.price) + ', −15% на первый визит)');
+        }
+        lines.push('Имя: ' + okfState.name.trim());
+        lines.push('Связь: ' + ch.contact + ' — ' + okfState.contact.trim());
+        lines.push('Согласие на обработку ПД: да');
+
+        try {
+            const resp = await fetch(LEAD_PROXY_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: lines.join('\n'), channel: 'Форма записи' })
+            });
+            const data = await resp.json().catch(() => ({}));
+            console.log('[lead] response:', JSON.stringify(data));
+            if (!resp.ok || !data.ok) throw new Error('lead_rejected');
+
+            reachGoal('booking_done_' + okfState.channel);
+            okfEls.doneName.textContent = okfState.name.trim() || 'гость';
+            okfEls.doneService.textContent = svc.name;
+            okfEls.doneWhen.textContent = when;
+            okfEls.donePrice.textContent = svc.noDiscount ? okfFmt(svc.price) : okfFmt(okfDiscounted(svc.price)) + ' · −15% учтено';
+            okfEls.doneLead.textContent = OKF_DONE_LEAD[okfState.channel] || OKF_DONE_LEAD.telegram;
+            okfState.step = 4;
+            okfSave();
+            okfUpdateUI();
+            btn.disabled = false;
+            btn.textContent = 'Отправить заявку';
+        } catch (e) {
+            console.error('[lead] error:', e);
+            reachGoal('booking_error_' + okfState.channel);
+            btn.disabled = false;
+            btn.textContent = 'Отправить заявку';
+            okfEls.submitErr.innerHTML = 'Не удалось отправить. Напишите мастеру в <a href="' + OKF_TG_URL + '" target="_blank" rel="noopener noreferrer nofollow">Telegram</a> или позвоните: <a href="' + OKF_PHONE_HREF + '">' + OKF_PHONE_PRETTY + '</a>.';
+        }
+    }
+
+    okfEls.icsBtn.addEventListener('click', () => {
+        const svc = okfService();
+        if (!svc || okfState.dayIdx === null || !okfState.slot) return;
+        const start = okfSlotTime(okfDays[okfState.dayIdx], okfState.slot);
+        const end = new Date(start.getTime() + (svc.mins || 60) * 60000);
+        const z = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+            'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ostinkosmo//booking//RU', 'BEGIN:VEVENT',
+            'UID:' + Date.now() + '@ostinkosmo.ru',
+            'DTSTAMP:' + z(new Date()),
+            'DTSTART:' + z(start),
+            'DTEND:' + z(end),
+            'SUMMARY:OSTIN KOSMO — ' + svc.name,
+            'LOCATION:' + OKF_ADDRESS_FULL,
+            'DESCRIPTION:Мастер Екатерина. ' + OKF_METRO + '. Заявка на сайте ostinkosmo.ru',
+            'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Визит в OSTIN KOSMO через 2 часа', 'END:VALARM',
+            'END:VEVENT', 'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'ostinkosmo-booking.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    // ─── open / close / boot ─────────────────────────────────────────
+    let okfBooted = false;
+    function okfBoot() {
+        if (okfBooted) return;
+        okfBooted = true;
+        okfLoad();
+        okfRenderServices();
+        if (okfState.step >= 2) okfRenderStep2();
+        if (okfState.step >= 3) okfRenderFields();
+        okfUpdateUI();
+    }
+
+    function openModal(channel, presetService) {
+        okfBoot();
+        const menu = document.getElementById('mobile-menu');
+        if (menu && menu.classList.contains('open')) toggleMobileMenu(true);
+        okfRefreshDays();
+        const ch = (channel === 'vk' || channel === 'call' || channel === 'telegram') ? channel : 'telegram';
+        okfState.channel = ch;
+        const mapped = SERVICE_ALIASES[presetService] || presetService;
+        if (mapped && OKF_SERVICES.some(s => s.id === mapped)) {
+            if (okfState.serviceId !== mapped) { okfState.serviceId = mapped; okfState.dayIdx = null; okfState.slot = null; }
+            okfRenderServices();
+            okfGo((okfState.dayIdx !== null && okfState.slot) ? 3 : 2);
+        } else {
+            if (okfState.step === 4) okfReset();
+            if (!okfState.serviceId) okfState.step = 1;
+            else if (okfState.step >= 3 && (okfState.dayIdx === null || !okfState.slot)) okfState.step = 2;
+            okfRenderServices();
+            okfGo(okfState.step);
+        }
+        document.getElementById('booking-modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        reachGoal('booking_open_' + okfState.channel);
     }
 
     function closeModal() {
         document.getElementById('booking-modal').classList.remove('open');
         document.body.style.overflow = '';
-        closeContactForm();
+        okfSave();
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     }
+
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
-        const menu = document.getElementById('mobile-menu');
-        if (menu.classList.contains('open')) { toggleMobileMenu(true); return; }
-        closeModal();
+        const modal = document.getElementById('booking-modal');
+        if (modal && modal.classList.contains('open')) closeModal();
     });
     document.getElementById('booking-modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
 
-    function showStepOnly(n) {
-        document.getElementById('contact-form-step').classList.remove('active');
-        document.querySelectorAll('.modal-step').forEach(el => el.classList.remove('active'));
-        document.getElementById('step-' + n).classList.add('active');
-    }
-    function goToStep(n) { modalState.step = n; showStepOnly(n); }
-
-    function selectService(svc) {
-        modalState.service = svc;
-        document.querySelectorAll('.service-btn').forEach(b => b.classList.remove('selected'));
-        document.getElementById('svc-' + svc).classList.add('selected');
-        const meta = SERVICE_META[svc] ? ' · ' + SERVICE_META[svc] : '';
-        document.getElementById('step-2-service-hint').textContent = 'Выбрано: ' + (SERVICE_NAMES[svc] || svc) + meta;
-        reachGoal('booking_step1_' + modalState.channel + '_svc_' + svc);
-        goToStep(2);
-    }
-
-    function selectNearest() {
-        modalState.mode = 'nearest';
-        reachGoal('booking_step2_' + modalState.channel + '_nearest');
-        showContactForm();
-    }
-
-    // ── Calendar ──
-    let calDate = new Date(), calSelected = null;
-    const MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
-    const CAL_CONFIRM_IDLE = 'Выберите дату', CAL_CONFIRM_READY = 'Подтвердить дату';
-
-    function showCalendar() {
-        document.getElementById('calendar-block').style.display = 'block';
-        modalState.mode = 'calendar';
-        calDate = new Date(); calSelected = null;
-        renderCalendar();
-    }
-    function renderCalendar() {
-        const year = calDate.getFullYear(), month = calDate.getMonth();
-        document.getElementById('cal-month').textContent = MONTHS[month] + ' ' + year;
-        const today = new Date(); today.setHours(0,0,0,0);
-        const firstDay = new Date(year, month, 1), lastDay = new Date(year, month + 1, 0);
-        const startDow = firstDay.getDay() || 7;
-        let html = '';
-        for (let i = 1; i < startDow; i++) html += '<div></div>';
-        for (let d = 1; d <= lastDay.getDate(); d++) {
-            const dat = new Date(year, month, d);
-            let cls = 'cal-day';
-            if (dat < today) cls += ' past';
-            if (dat.getTime() === today.getTime()) cls += ' today';
-            if (calSelected && dat.getTime() === calSelected.getTime()) cls += ' selected';
-            html += '<div class="' + cls + '" onclick="calPick(' + d + ')">' + d + '</div>';
-        }
-        document.getElementById('cal-grid').innerHTML = html;
-        const confirmBtn = document.getElementById('cal-confirm');
-        const ready = !!(calSelected && calSelected.getTime() >= today.getTime());
-        confirmBtn.disabled = !ready;
-        confirmBtn.textContent = ready ? CAL_CONFIRM_READY : CAL_CONFIRM_IDLE;
-    }
-    function calPick(d) {
-        const picked = new Date(calDate.getFullYear(), calDate.getMonth(), d);
-        const today = new Date(); today.setHours(0,0,0,0);
-        if (picked < today) return;
-        calSelected = picked;
-        document.querySelectorAll('.cal-day').forEach(el => el.classList.remove('selected'));
-        document.querySelectorAll('.cal-grid .cal-day').forEach(el => {
-            if (parseInt(el.textContent) === d && !el.classList.contains('past')) el.classList.add('selected');
-        });
-        const confirmBtn = document.getElementById('cal-confirm');
-        confirmBtn.disabled = false;
-        confirmBtn.textContent = CAL_CONFIRM_READY;
-        reachGoal('booking_step2_' + modalState.channel + '_date');
-    }
-    function calPrev() {
-        const now = new Date();
-        const prev = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
-        const min = new Date(now.getFullYear(), now.getMonth(), 1);
-        if (prev < min) return;
-        calDate = prev; calSelected = null; renderCalendar();
-    }
-    function calNext() { calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1); calSelected = null; renderCalendar(); }
-    function confirmDate() {
-        if (!calSelected) return;
-        const today = new Date(); today.setHours(0,0,0,0);
-        if (calSelected < today) { calSelected = null; renderCalendar(); return; }
-        const y = calSelected.getFullYear(), m = String(calSelected.getMonth()+1).padStart(2,'0'), d = String(calSelected.getDate()).padStart(2,'0');
-        modalState.date = y + '-' + m + '-' + d;
-        modalState.mode = 'calendar';
-        showContactForm('calendar');
-    }
-
-    // ── Contact Form ──
-    function contactSubmitLabel(mode) {
-        if (mode === 'calendar') return 'Подтвердить запись';
-        if (mode === 'callback') return 'Жду звонка';
-        return 'Получить варианты';
-    }
-
-    function channelLabel() {
-        return CHANNEL_NAMES[modalState.channel] || 'Telegram';
-    }
-
-    function syncChannelUI() {
-        const key = modalState.channel === 'vk' ? 'vk' : 'telegram';
-        document.querySelectorAll('.channel-chip').forEach(el => {
-            el.setAttribute('aria-pressed', el.dataset.channel === key ? 'true' : 'false');
-        });
-    }
-
-    function selectChannel(key) {
-        if (!CHANNEL_NAMES[key]) return;
-        modalState.channel = key;
-        syncChannelUI();
-        reachGoal('booking_channel_' + key);
-    }
-
-    function showContactForm(mode) {
-        modalState.mode = mode || 'nearest';
-        document.querySelectorAll('.modal-step').forEach(el => el.classList.remove('active'));
-        document.getElementById('contact-form-step').classList.add('active');
-        const svcName = SERVICE_NAMES[modalState.service] || '';
-        const svcMeta = SERVICE_META[modalState.service] || '';
-        const title = document.getElementById('contact-form-title');
-        const subtitle = document.getElementById('contact-form-subtitle');
-        const hint = document.getElementById('contact-form-service-hint');
-        const btn = document.getElementById('contact-form-submit');
-        const isCallback = modalState.mode === 'callback';
-        if (modalState.mode === 'calendar') {
-            title.textContent = 'Куда отправить подтверждение?';
-            subtitle.textContent = 'Отправим выбранную дату мастеру — обычно ответ в течение 15 минут';
-            const dateStr = modalState.date ? ' · ' + modalState.date.split('-').reverse().join('.') : '';
-            hint.textContent = 'Услуга: ' + (svcName || '—') + (svcMeta ? ' · ' + svcMeta : '') + dateStr;
-        } else if (isCallback) {
-            title.textContent = 'Перезвоните мне';
-            subtitle.textContent = 'Екатерина перезвонит с 10:00 до 21:00 — обычно в течение 15 минут';
-            hint.textContent = 'Обратный звонок' + (svcName ? ' · ' + svcName : '');
-        } else {
-            title.textContent = 'Куда отправить свободные окошки?';
-            subtitle.textContent = 'Мастер пришлет ближайшие варианты — обычно в течение 15 минут (10:00–21:00)';
-            hint.textContent = 'Услуга: ' + (svcName || '—') + (svcMeta ? ' · ' + svcMeta : '');
-        }
-        document.getElementById('callback-fields').style.display = isCallback ? 'block' : 'none';
-        document.querySelector('.channel-picker').style.display = isCallback ? 'none' : 'flex';
-        document.getElementById('contact-form-name').value = '';
-        document.getElementById('contact-form-time').value = '';
-        document.getElementById('contact-form-phone').value = '';
-        document.getElementById('contact-form-phone').removeAttribute('aria-invalid');
-        const status = document.getElementById('contact-form-status');
-        status.style.display = 'none'; status.textContent = '';
-        document.getElementById('contact-form-fallback').style.display = 'none';
-        btn.disabled = false;
-        btn.textContent = contactSubmitLabel(modalState.mode);
-        syncChannelUI();
-        setTimeout(() => document.getElementById(isCallback ? 'contact-form-name' : 'contact-form-phone').focus(), 300);
-        reachGoal('booking_step3_' + modalState.channel + '_contact');
-    }
-    function closeContactForm() {
-        document.getElementById('contact-form-step').classList.remove('active');
-        showStepOnly(modalState.mode === 'callback' ? 1 : 2);
-    }
-
-    function formatPhone(input) {
-        let numbers = input.value.replace(/\D/g, '');
-        if (numbers.length === 0) { input.value = ''; return; }
-        if (numbers.startsWith('8')) numbers = '7' + numbers.substring(1);
-        if (!numbers.startsWith('7')) numbers = '7' + numbers;
-        let formatted = '+7';
-        if (numbers.length > 1) formatted += ' (' + numbers.substring(1, 4);
-        if (numbers.length > 4) formatted += ') ' + numbers.substring(4, 7);
-        if (numbers.length > 7) formatted += '-' + numbers.substring(7, 9);
-        if (numbers.length > 9) formatted += '-' + numbers.substring(9, 11);
-        input.value = formatted;
-    }
-    document.getElementById('contact-form-phone').addEventListener('input', function() { formatPhone(this); });
-
-    function showContactFormError() {
-        const status = document.getElementById('contact-form-status');
-        status.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или напишите мастеру напрямую:';
-        status.style.color = '#ef4444'; status.style.display = 'block';
-        document.getElementById('contact-form-fallback').style.display = 'block';
-    }
-
-    async function submitContactForm() {
-        const input = document.getElementById('contact-form-phone');
-        const status = document.getElementById('contact-form-status');
-        const btn = document.getElementById('contact-form-submit');
-        const phone = input.value.replace(/\D/g, '');
-        const fullPhone = '+' + phone;
-
-        if (!/^7\d{10}$/.test(phone)) {
-            status.textContent = 'Введите полный номер: +7 (___) ___-__-__';
-            status.style.color = '#ef4444'; status.style.display = 'block';
-            input.setAttribute('aria-invalid', 'true');
-            input.focus();
-            return;
-        }
-        input.removeAttribute('aria-invalid');
-        status.textContent = 'Отправляем…'; status.style.color = '#6b7280'; status.style.display = 'block';
-        document.getElementById('contact-form-fallback').style.display = 'none';
-        btn.disabled = true; btn.textContent = 'Отправляем...';
-
-        const svcName = SERVICE_NAMES[modalState.service] || '';
-        const mode = modalState.mode || 'nearest';
-        const channelKey = modalState.channel === 'vk' ? 'vk' : 'telegram';
-        const name = document.getElementById('contact-form-name').value.trim();
-        const time = document.getElementById('contact-form-time').value;
-        let serviceLabel;
-        if (mode === 'callback') {
-            serviceLabel = 'Обратный звонок' + (svcName ? ' · ' + svcName : '') + (time ? ' · удобно: ' + time : '');
-        } else {
-            serviceLabel = svcName || 'Не уточнена';
-        }
-        // Заявка всегда идёт через Yandex Cloud (LEAD_PROXY_URL → VK). Работает без VPN.
-        const payload = {
-            phone: fullPhone,
-            service: serviceLabel,
-            date: mode === 'callback' ? '' : (modalState.date || ''),
-            channel: CHANNEL_NAMES[channelKey] || 'Telegram',
-            mode: mode
-        };
-        if (name) payload.name = name;
-
-        try {
-            const resp = await fetch(LEAD_PROXY_URL, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            const data = await resp.json();
-            console.log('[lead] response:', JSON.stringify(data));
-            if (!resp.ok || !data.ok) throw new Error('lead_rejected');
-            reachGoal('booking_done_' + channelKey);
-            status.textContent = 'Заявка отправлена!'; status.style.color = '#22c55e'; status.style.display = 'block'; btn.textContent = 'Отправлено';
-            setTimeout(() => {
-                const linkTarget = CHANNEL_LINKS[channelKey] || CHANNEL_LINKS.telegram;
-                const overlay = document.getElementById('success-overlay');
-                const link = overlay.querySelector('.success-link');
-                const sub = document.getElementById('success-subtitle');
-                if (mode === 'callback') {
-                    link.href = 'tel:+79637329466';
-                    link.textContent = 'Позвонить сейчас';
-                    if (sub) sub.textContent = 'Екатерина перезвонит с 10:00 до 21:00 — обычно в течение 15 минут.';
-                } else {
-                    link.href = linkTarget.href;
-                    link.textContent = linkTarget.text;
-                    if (sub) sub.textContent = linkTarget.reply;
-                }
-                closeModal();
-                overlay.classList.add('open');
-            }, 700);
-        } catch(e) {
-            console.error('[lead] error:', e);
-            reachGoal('lead_error');
-            showContactFormError();
-            btn.disabled = false; btn.textContent = contactSubmitLabel(mode);
-        }
-    }
-
-    function showCallbackForm() { showContactForm('callback'); }
-    function closeSuccess() { document.getElementById('success-overlay').classList.remove('open'); }
+    okfBoot();
 
     // ── Lightbox ──
     const lightbox = document.getElementById('lightbox'), lightboxImg = document.getElementById('lightbox-img'), closeBtn = document.getElementById('lightbox-close');
